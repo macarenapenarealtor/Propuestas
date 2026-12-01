@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparativa y plan de pago de Eden Suites · Propuesta para el Sr. Armando Renán</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Serena Village, Palma del Este IV, Corales de Palmaré y Eden Suites lado a lado, con el plan de pago de Eden Suites mes a mes. Macarena Peña, RE/MAX Ocean.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Comparativa y plan de pago de Eden Suites · Sr. Armando Renán">
+<meta property="og:description" content="Las cuatro opciones para renta corta lado a lado, el mapa y el plan de pago de Eden Suites mes a mes.">
+<meta property="og:image" content="https://macarenapena.com/armando-renan-comparativa/img/eden-hero.jpg">
+<meta property="og:url" content="https://macarenapena.com/armando-renan-comparativa/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+/* VOICE everyday-premium: an advisor's follow-up after a Zoom, calm and exact, every figure checkable
+   IDEA one sheet that answers his three asks in order: how they compare, where they are, what Eden costs month by month
+   PICTURE the Eden schedule as a ledger: 24 rows from today's reservation to the keys, with the running total paid
+   COLOUR cream #f7f5f0 ground, teal #0f5e62, sand #efe8dc cards, cuotas #5fa79b, reserva #c39a5a
+   TYPE Poppins light titles / regular text; Montserrat small caps labels (same as the brochures)
+   LAYOUT index; header; quick cards; comparison table; map; Eden (why, the four units, detailed plan); next step */
+:root{color-scheme:light;--bg:#f7f5f0;--ink:#1e2c2c;--soft:#5b6968;--line:#e1d9cc;--sand:#efe8dc;--sand2:#f3eee5;--teal:#0f5e62;--teal2:#08776d;--cuo:#5fa79b;--gold:#c39a5a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--teal2)}
+h1,h2,h3{font-weight:300;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px)}
+h3{font-size:clamp(22px,2.6vw,30px)}
+.rule::before{content:"";display:block;width:34px;height:3px;background:var(--teal2);margin-bottom:16px}
+.kick{font:600 11px/1.4 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--teal2);margin:0 0 10px}
+.band{padding:clamp(36px,5vw,68px) max(5vw,18px)}
+.wrap{max-width:1200px;margin:0 auto}
+.lead{color:var(--soft);margin:14px 0 0;max-width:64ch}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* nav */
+.top{position:sticky;top:0;z-index:1000;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,18px);max-width:none}
+.brand{font-weight:600;font-size:14px;white-space:nowrap;color:var(--teal)}
+.brand span{font-weight:400;color:var(--soft)}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;font:600 11px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:30px;white-space:nowrap}
+.links a:hover{color:var(--teal)}
+.links a.on{background:var(--teal);color:#fff}
+@media(max-width:760px){.brand{display:none}.links{margin-left:0}}
+/* header */
+.mosaic{display:grid;grid-template-columns:1fr 1fr;height:clamp(220px,34vw,420px);gap:2px;background:var(--teal)}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic img:nth-child(n+3){display:none}
+@media(min-width:900px){.mosaic{grid-template-columns:1fr 1fr 1fr 1.4fr}.mosaic img:nth-child(n+3){display:block}}
+.hpanel{background:var(--teal);color:#e9f3f1}
+.hpanel .wrap{padding:30px 0 34px}
+.hpanel .kick{color:#9fd3c9}
+.hpanel h1{font-size:clamp(34px,5vw,56px);color:#fff}
+.hpanel p{margin:14px 0 0;max-width:62ch;color:#d4e6e2}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.steps a{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:30px;padding:8px 14px;font-size:14px}
+.steps a:hover{background:rgba(255,255,255,.12)}
+.steps b{font:600 11px/1 Montserrat,sans-serif;color:#9fd3c9}
+/* cards */
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card>div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px;flex:1}
+.card .kick{font-size:10px;margin:0 0 2px}
+.card b{font-size:19px;font-weight:500;line-height:1.25}
+.card .pr{font-weight:600;color:var(--teal);font-size:16px;margin-top:6px}
+.card dl{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px}
+.card dt{color:var(--soft)}
+.card dd{margin:0;text-align:right;font-weight:500}
+.card.fav{border:2px solid var(--gold)}
+.badge{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:color-mix(in srgb,var(--cuo) 18%,#fff);color:var(--teal);border-radius:30px;padding:4px 10px;font-size:12px;font-weight:600;margin-top:8px}
+/* comparison table */
+.tblwrap{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;min-width:820px;font-size:14.5px}
+.cmp th,.cmp td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{background:var(--teal);color:#fff;font-weight:500;font-size:15px}
+.cmp thead th small{display:block;font:600 9.5px/1.4 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#bfe1da}
+.cmp thead th.fav{background:#0b4b4e}
+.cmp tbody th{font-weight:600;color:var(--soft);font-size:13px;width:150px;background:var(--sand2);position:sticky;left:0;z-index:1}
+.cmp thead th:first-child{position:sticky;left:0;z-index:2}
+.cmp td.fav{background:color-mix(in srgb,var(--gold) 8%,#fff)}
+.cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
+.cmp small{display:block;color:var(--soft);font-size:12.5px;line-height:1.4;margin-top:2px}
+.cmp .yes{display:inline-flex;align-items:center;gap:6px;color:var(--teal);font-weight:600}
+.cmp a{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.foot-note{font-size:13px;color:var(--soft);margin-top:10px}
+#map{height:clamp(360px,50vw,520px);border-radius:12px;margin-top:24px;background:var(--sand);z-index:1}
+.pin{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--teal);border:2.5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.pin span{transform:rotate(45deg);color:#fff;font:600 13px Poppins,sans-serif}
+.pin.extra{background:var(--gold)}
+.pin.ref{background:#6f7b7a;width:26px;height:26px}
+.pin.ref span{font-size:10px}
+.leaflet-tooltip.tip{font:500 13px Poppins,sans-serif;color:var(--ink);border:0;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.18);padding:4px 8px}
+.leaflet-popup-content{font:14px/1.45 Poppins,sans-serif}
+/* Eden */
+.ohero{position:relative;background:var(--teal)}
+.ohero img{width:100%;height:clamp(260px,42vw,520px);object-fit:cover}
+.otag{position:absolute;top:18px;left:max(5vw,18px);background:var(--gold);color:#fff;font:600 10.5px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:9px 14px;border-radius:30px}
+.obox{background:var(--teal);color:#fff;padding:22px 26px 24px}
+.obox h2{color:#fff;font-weight:600;font-size:clamp(30px,3.6vw,42px);line-height:1.08}
+.obox .loc{font:600 10px/1 Montserrat,sans-serif;letter-spacing:.42em;color:#bfe1da;margin-top:10px}
+.obox .by{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.3);font-size:13px;color:#d4e6e2}
+@media(min-width:760px){.obox{position:absolute;top:0;right:max(5vw,18px);width:min(330px,40%)}}
+.why{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.why{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:start}}
+.amen{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0 22px}
+.amen li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;font-size:15px}
+.amen .ic{width:18px;height:18px;color:var(--teal2)}
+.dist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.dist li{display:grid;grid-template-columns:6.4em minmax(0,1fr);align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.dist b{font-size:28px;font-weight:600;color:var(--teal);line-height:1}
+.dist b small{font-size:13px;font-weight:400;color:var(--soft);margin-left:3px}
+.mapbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:10px;border:1.5px solid var(--teal);color:var(--teal);text-decoration:none;font-weight:500;padding:12px 18px;background:#fff;margin-top:16px}
+.mapbtn:hover{background:var(--teal);color:#fff}
+.mapbtn:focus-visible,.btn:focus-visible,.btn2:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.photos{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:30px}
+.photos figure{margin:0;position:relative}
+.photos figure:first-child{grid-column:1/-1}
+.photos img{border-radius:10px;width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(min-width:900px){.photos{grid-template-columns:2fr 1fr 1fr}.photos figure:first-child{grid-column:auto;grid-row:span 2}.photos figure:first-child img{height:100%;aspect-ratio:auto}}
+.chip{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--teal);font:600 9.5px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:7px 10px;border-radius:30px}
+/* units grid */
+.ugrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:24px}
+@media(min-width:760px){.ugrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ugrp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.ugrp h4{margin:0;font-size:17px;font-weight:600;color:var(--teal)}
+.ugrp>p{margin:2px 0 12px;font-size:13.5px;color:var(--soft)}
+.ubtn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--sand2);border:1.5px solid transparent;border-radius:10px;padding:12px 14px;cursor:pointer;margin-top:8px}
+.ubtn:hover{border-color:var(--soft)}
+.ubtn.on{border-color:var(--teal);background:color-mix(in srgb,var(--cuo) 14%,#fff);box-shadow:inset 0 0 0 1px var(--teal)}
+.ubtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ubtn b{font-weight:500;font-size:15px}
+.ubtn .p{font-weight:600;text-align:right}
+.ubtn small{grid-column:1/-1;font-size:13px;color:var(--soft)}
+.ubtn small em{font-style:normal;color:var(--teal);font-weight:600}
+/* plan */
+.plan{background:#fff}
+.planhead{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr);margin-top:24px}
+@media(min-width:960px){.planhead{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend{font-weight:600;font-size:14px;margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:block;min-height:58px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:#fff}
+.seg label b{display:block;font-weight:600;line-height:1.3;font-size:15px}
+.seg label span{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.seg input:checked+label{border-color:var(--teal);background:color-mix(in srgb,var(--cuo) 14%,#fff);box-shadow:inset 0 0 0 1px var(--teal)}
+.seg input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+.result{background:var(--teal);color:#fff;border-radius:12px;padding:20px 22px;margin-top:6px}
+.result small{display:block;color:#bfe1da;font-size:14px}
+.big{font-size:clamp(40px,6vw,58px);font-weight:600;line-height:1.05;letter-spacing:-.02em;margin:4px 0}
+.big em{font-style:normal;font-size:.38em;font-weight:400;color:#bfe1da}
+.rows{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.rows i{width:12px;height:12px;border-radius:3px;align-self:center}
+.rows b{font-weight:600}
+.rows .when{grid-column:2;font-size:14px;color:var(--soft)}
+.rows .amt{grid-row:1;grid-column:3;text-align:right;font-weight:600}
+.rows .pct{grid-column:3;text-align:right;font-size:13.5px;color:var(--soft)}
+.rows li.tot{border-bottom:0}
+.rows li.tot b,.rows li.tot .amt{color:var(--teal)}
+.note{font-size:14px;color:var(--soft);margin:12px 0 0}
+.plano{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:0}
+.plano img{max-height:420px;width:auto;margin:0 auto}
+.plano figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.spaces{columns:2;column-gap:20px;padding:0;margin:12px 0 0;list-style:none}
+.spaces li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:26px 0 8px}
+.bar span{display:block;height:100%}
+.barlg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft)}
+.barlg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.ledger{margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lt{width:100%;border-collapse:collapse;font-size:14.5px}
+.lt th{text-align:left;font-weight:600;font-size:12px;color:var(--soft);padding:10px 14px;background:var(--sand2);border-bottom:1px solid var(--line)}
+.lt td{padding:9px 14px;border-bottom:1px solid var(--line)}
+.lt td:nth-child(n+3),.lt th:nth-child(n+3){text-align:right}
+.lt tr.yr td{background:var(--sand2);font:600 11px/1 Montserrat,sans-serif;letter-spacing:.2em;color:var(--teal2);padding:9px 14px}
+.lt td i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:baseline}
+.lt td.acc{color:var(--soft)}
+.lt .mc{display:none}
+.ledger{overflow-x:auto}
+.lt td.acc small{display:block;font-size:12px}
+.lt tr.hl td{font-weight:600}
+.lt tfoot td{font-weight:600;color:var(--teal);background:var(--sand2);border-bottom:0}
+.planfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px}
+.btn2{font:500 14px/1 Poppins,sans-serif;border-radius:30px;padding:12px 18px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);cursor:pointer;min-height:44px}
+.btn2:hover{background:var(--teal);color:#fff}
+/* next */
+.next{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:900px){.next{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 22px;border-radius:12px;background:var(--teal);color:#fff;font-weight:500;text-decoration:none;text-align:center}
+.btn:hover{background:var(--teal2)}
+.contact{font-size:14.5px;color:var(--soft);margin-top:12px}
+footer{border-top:1px solid var(--line);font-size:12.5px;color:var(--soft)}
+footer p{margin:0 0 7px;max-width:110ch}
+@media(max-width:600px){.cmp{min-width:720px;font-size:13.5px}.cmp th,.cmp td{padding:11px 12px}.cmp tbody th{width:104px;font-size:12px}.swipe{display:block!important}.lt .cc,.lt th:nth-child(2){display:none}.lt .mc{display:block;font-size:12.5px;color:var(--soft);font-weight:400}.lt tfoot td:first-child{white-space:nowrap}.spaces{columns:1}.lt{font-size:13.5px}.lt td,.lt th{padding:8px 10px}.lt tr.yr td{padding:8px 10px}.seg label{padding:10px 11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  .top,.planfoot .btn2,#map{display:none}
+  body.only-plan>*:not(main){display:none}
+  body.only-plan main>*:not(#plan){display:none}
+  .ledger{border:0}.lt{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></symbol>
+</svg>
+
+<nav class="top" aria-label="Secciones">
+  <div class="wrap">
+    <div class="brand">Macarena Peña <span>· RE/MAX Ocean</span></div>
+    <div class="links">
+      <a href="#inicio">Inicio</a>
+      <a href="#comparativa">Comparativa</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#eden">Eden Suites</a>
+      <a href="#plan">Plan de pago</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<header id="inicio">
+  <div class="mosaic">
+    <img src="img/serena-hero.jpg" alt="Serena Village">
+    <img src="img/eden-hero.jpg" alt="Eden Suites">
+    <img src="img/palma-hero.jpg" alt="Palma del Este IV">
+    <img src="img/corales-hero.jpg" alt="Corales de Palmaré">
+  </div>
+  <div class="hpanel band" style="padding-top:0;padding-bottom:0">
+    <div class="wrap">
+      <p class="kick">Propuesta para el Sr. Armando Renán</p>
+      <h1>Las cuatro opciones, para renta corta</h1>
+      <p>Las cuatro opciones que revisamos permiten renta corta tipo Airbnb. Aquí puede compararlas lado a lado, con el mantenimiento de cada una, ver dónde está cada proyecto y revisar mes a mes el plan de pago de Eden Suites.</p>
+      <div class="steps">
+        <a href="#comparativa"><b>01</b>Comparativa</a>
+        <a href="#mapa"><b>02</b>Mapa</a>
+        <a href="#plan"><b>03</b>Plan de pago de Eden Suites</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="comparativa">
+  <div class="wrap">
+    <h2 class="rule">En resumen</h2>
+    <p class="lead">Precios y mantenimiento actualizados a diciembre de 2026.</p>
+    <div class="cards">
+      <div class="card"><img src="img/serena-hero.jpg" alt="" loading="lazy"><div>
+        <p class="kick">Lista y amueblada</p><b>Serena Village</b><span class="pr num">USD 135,000</span>
+        <dl><dt>Entrega</dt><dd>Inmediata</dd><dt>Distribución</dt><dd>2 hab · 78 m²</dd><dt>Mantenimiento</dt><dd class="num">US$120/mes</dd></dl>
+        <span class="badge"><svg class="ic" style="width:14px;height:14px"><use href="#i-check"/></svg>Permite Airbnb</span></div></div>
+      <div class="card"><img src="img/palma-hero.jpg" alt="" loading="lazy"><div>
+        <p class="kick">Lista con título</p><b>Palma del Este IV</b><span class="pr num">Desde USD 96,750</span>
+        <dl><dt>Entrega</dt><dd>Inmediata</dd><dt>Distribución</dt><dd>2 hab · 72 m²</dd><dt>Mantenimiento</dt><dd class="num">US$100/mes</dd></dl>
+        <span class="badge"><svg class="ic" style="width:14px;height:14px"><use href="#i-check"/></svg>Permite Airbnb</span></div></div>
+      <div class="card"><img src="img/corales-hero.jpg" alt="" loading="lazy"><div>
+        <p class="kick">En plano</p><b>Corales de Palmaré</b><span class="pr num">Desde USD 114,999</span>
+        <dl><dt>Entrega</dt><dd>Junio 2027</dd><dt>Distribución</dt><dd>3 hab · 95 m²</dd><dt>Mantenimiento</dt><dd class="num">Aprox. US$143/mes</dd></dl>
+        <span class="badge"><svg class="ic" style="width:14px;height:14px"><use href="#i-check"/></svg>Permite Airbnb</span></div></div>
+      <div class="card fav"><img src="img/eden-hero.jpg" alt="" loading="lazy"><div>
+        <p class="kick">En plano · playa caminando</p><b>Eden Suites</b><span class="pr num">Desde USD 124,950</span>
+        <dl><dt>Entrega</dt><dd>Octubre 2028</dd><dt>Distribución</dt><dd>1 hab · 65 m²</dd><dt>Mantenimiento</dt><dd>A confirmar</dd></dl>
+        <span class="badge"><svg class="ic" style="width:14px;height:14px"><use href="#i-check"/></svg>Permite Airbnb</span></div></div>
+    </div>
+
+    <h3 class="rule" style="margin-top:52px">Cuadro comparativo</h3>
+    <p class="foot-note swipe" style="display:none">Deslice el cuadro hacia la izquierda para ver las cuatro opciones.</p>
+    <div class="tblwrap">
+      <table class="cmp">
+        <thead><tr><th></th>
+          <th>Serena Village</th>
+          <th>Palma del Este IV</th>
+          <th>Corales de Palmaré</th>
+          <th class="fav"><small>Plan de pago más abajo</small>Eden Suites</th></tr></thead>
+        <tbody>
+          <tr><th>Estado</th><td>Lista y amueblada</td><td>Lista, con título</td><td>En plano</td><td class="fav">En plano</td></tr>
+          <tr><th>Entrega</th><td>Inmediata</td><td>Inmediata</td><td>Junio 2027</td><td class="fav">Octubre 2028</td></tr>
+          <tr><th>Distribución</th><td>2 hab · 2 baños</td><td>2 hab · 2 baños<small>3 baños con terraza</small></td><td>3 hab · 2 baños</td><td class="fav">1 hab · 1 baño</td></tr>
+          <tr><th>Área</th><td>78 m²</td><td>72 m²<small>+ 45 m² de terraza en el tercer nivel</small></td><td>95 m²</td><td class="fav">65 m²<small>+ 24 m² de patio en el primer nivel</small></td></tr>
+          <tr><th>Parqueos</th><td>1</td><td>1</td><td>2</td><td class="fav">A confirmar</td></tr>
+          <tr><th>Precio</th><td class="num"><b>USD 135,000</b></td><td class="num"><b>USD 96,750</b><small>a USD 114,900</small></td><td class="num"><b>USD 114,999</b><small>a USD 122,500</small></td><td class="num fav"><b>USD 124,950</b><small>a USD 134,400</small></td></tr>
+          <tr><th>USD por m²</th><td class="num">1,731</td><td class="num">1,344 a 1,596</td><td class="num">1,211 a 1,289</td><td class="num fav">1,922 a 2,068</td></tr>
+          <tr><th>Mantenimiento</th><td class="num"><b>US$120/mes</b><small>US$1,440 al año</small></td><td class="num"><b>US$100/mes</b><small>US$1,200 al año</small></td><td class="num"><b>Aprox. US$143/mes</b><small>US$1.5 por m² · US$1,716 al año</small></td><td class="fav"><b>A confirmar</b><small>En la zona rondan entre US$180 y 250 al mes</small></td></tr>
+          <tr><th>Renta corta</th><td><span class="yes"><svg class="ic" style="width:16px;height:16px"><use href="#i-check"/></svg>Permite Airbnb</span></td><td><span class="yes"><svg class="ic" style="width:16px;height:16px"><use href="#i-check"/></svg>Permite Airbnb</span></td><td><span class="yes"><svg class="ic" style="width:16px;height:16px"><use href="#i-check"/></svg>Permite Airbnb</span></td><td class="fav"><span class="yes"><svg class="ic" style="width:16px;height:16px"><use href="#i-check"/></svg>Permite Airbnb</span></td></tr>
+          <tr><th>Lo que la distingue</th><td>Amueblada, lista para rentar desde el primer día</td><td>Título disponible y CONFOTUR</td><td>3 habitaciones y fideicomiso con Fiduciaria Popular</td><td class="fav">Playa a 5 minutos caminando y lobby con recepción</td></tr>
+          <tr><th>Forma de pago</th><td>Fondos propios o financiamiento</td><td>Fondos propios o financiamiento</td><td>10% inicial · 20% en cuotas · 70% contra entrega</td><td class="fav">15% a la firma · 35% en cuotas · 50% contra entrega</td></tr>
+          <tr><th>A la playa</th><td>15–20 min</td><td>16 min</td><td>15 min</td><td class="fav"><b>5 min caminando</b></td></tr>
+          <tr><th>Al Downtown</th><td>10 min</td><td>11 min</td><td>10 min</td><td class="fav">7 min</td></tr>
+          <tr><th>Al aeropuerto</th><td>12 min</td><td>20 min</td><td>20 min</td><td class="fav">25 min</td></tr>
+          <tr><th>Ubicación</th>
+            <td><a href="https://www.google.com/maps/search/?api=1&amp;query=Serena%20Village%20Punta%20Cana&amp;query_place_id=ChIJi1AXZu-TqI4R3Qrdj_8FwQA" target="_blank" rel="noopener">Google Maps<svg class="ic" style="width:15px;height:15px"><use href="#i-out"/></svg></a></td>
+            <td><a href="https://www.google.com/maps/search/?api=1&amp;query=Palma%20del%20Este%20IV%20Punta%20Cana&amp;query_place_id=ChIJZ8YiNwCTqI4R0AZZXl_gmfs" target="_blank" rel="noopener">Google Maps<svg class="ic" style="width:15px;height:15px"><use href="#i-out"/></svg></a></td>
+            <td><a href="https://www.google.com/maps/search/?api=1&amp;query=Corales%20de%20Palmar%C3%A9%20Village%20Punta%20Cana&amp;query_place_id=ChIJG96BF3vrqI4RSsIa9NObd-w" target="_blank" rel="noopener">Google Maps<svg class="ic" style="width:15px;height:15px"><use href="#i-out"/></svg></a></td>
+            <td class="fav"><a href="https://www.google.com/maps/search/?api=1&amp;query=Eden%20Suites%20El%20Cortecito&amp;query_place_id=ChIJae5bEQDtqI4ROl_bCbQmipg" target="_blank" rel="noopener">Google Maps<svg class="ic" style="width:15px;height:15px"><use href="#i-out"/></svg></a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot-note">USD por m² calculado sobre el área construida. Serena incluye el mobiliario; las terrazas y patios no entran en el cálculo.</p>
+  </div>
+</section>
+
+<section class="band" id="mapa" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rule">Dónde está cada opción</h2>
+    <p class="lead">Toque un punto para abrir su ubicación exacta en Google Maps.</p>
+    <div id="map" role="region" aria-label="Mapa con la ubicación de las cuatro opciones"></div>
+  </div>
+</section>
+
+<article id="eden">
+  <div class="ohero">
+    <img src="img/eden-hero.jpg" alt="Piscina y gazebo de Eden Suites" loading="lazy">
+    <span class="otag">La que más le interesó</span>
+    <div class="obox"><h2>Eden Suites</h2><div class="loc">EL CORTECITO</div><div class="by">En plano · Entrega octubre 2028</div></div>
+  </div>
+  <section class="band">
+    <div class="wrap why">
+      <div>
+        <p class="kick">Apartamentos de 1 habitación · Bávaro</p>
+        <h3 class="rule">La playa, caminando</h3>
+        <p class="lead">El Cortecito es una de las zonas más rentables de Punta Cana para alquilar: quien se hospeda aquí llega caminando a la playa, a los restaurantes y a los bares. El proyecto recibe a sus huéspedes en un lobby con recepción.</p>
+        <ul class="amen">
+          <li><svg class="ic"><use href="#i-check"/></svg>Lobby con recepción</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>2 piscinas con asoleaderos</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Gazebo con doble lounge</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Bar y área de BBQ</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Gimnasio</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Gran área verde central</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Ascensor en cada bloque</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="dist">
+          <li><b>5<small>min</small></b><span>Caminando a la playa</span></li>
+          <li><b>7<small>min</small></b><span>Downtown Punta Cana</span></li>
+          <li><b>10<small>min</small></b><span>Hospital IMG</span></li>
+          <li><b>25<small>min</small></b><span>Aeropuerto Internacional de Punta Cana</span></li>
+        </ul>
+        <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Eden%20Suites%20El%20Cortecito&amp;query_place_id=ChIJae5bEQDtqI4ROl_bCbQmipg" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Ver ubicación en Google Maps</a>
+      </div>
+    </div>
+    <div class="wrap photos">
+      <figure><img src="img/eden-lobby.jpg" alt="Lobby con recepción" loading="lazy"><span class="chip">Lobby</span></figure>
+      <figure><img src="img/eden-gazebo.jpg" alt="Gazebo y piscinas vistos desde arriba" loading="lazy"><span class="chip">Gazebo y piscinas</span></figure>
+      <figure><img src="img/eden-fachada.jpg" alt="Edificios entre palmeras" loading="lazy"><span class="chip">Fachada</span></figure>
+      <figure><img src="img/eden-gimnasio.jpg" alt="Gimnasio" loading="lazy"><span class="chip">Gimnasio</span></figure>
+      <figure><img src="img/eden-interior.jpg" alt="Sala, comedor y cocina" loading="lazy"><span class="chip">Sala y cocina</span></figure>
+    </div>
+
+    <div class="wrap" style="margin-top:52px">
+      <h3 class="rule">Las cuatro unidades que le interesaron</h3>
+      <p class="lead">Primer nivel con patio, o segundo y tercer nivel con balcón, cada una orientada hacia la piscina o hacia el otro lado. Toque una para ver su plan de pago completo.</p>
+      <div class="ugrid" id="ugrid"></div>
+    </div>
+  </section>
+</article>
+
+<section class="band plan" id="plan">
+  <div class="wrap">
+    <p class="kick">Eden Suites · Si reserva hoy</p>
+    <h2 class="rule">Su plan de pago, mes a mes</h2>
+    <p class="lead">Calculado con la reserva el 1 de diciembre de 2026 y el 15% a la firma del contrato, a los 30 días. Si reserva en otra fecha, le actualizo el calendario.</p>
+    <div class="planhead">
+      <div>
+        <fieldset><legend>Nivel</legend><div class="seg" id="segLv">
+          <input type="radio" name="lv" id="lv-p" value="p" checked><label for="lv-p"><b>1er nivel con patio</b><span>Patio privado de 24 m²</span></label>
+          <input type="radio" name="lv" id="lv-b" value="b"><label for="lv-b"><b>2do o 3er nivel</b><span>Con balcón, sin patio</span></label>
+        </div></fieldset>
+        <fieldset><legend>Orientación</legend><div class="seg" id="segOr">
+          <input type="radio" name="or" id="or-pool" value="pool" checked><label for="or-pool"><b>Hacia la piscina</b><span data-or="pool"></span></label>
+          <input type="radio" name="or" id="or-other" value="other"><label for="or-other"><b>Hacia el otro lado</b><span data-or="other"></span></label>
+        </div></fieldset>
+        <div class="result" aria-live="polite"><small id="rUnit"></small><div class="big num" id="rBig"></div><small id="rSub"></small></div>
+        <ul class="rows" id="rRows"></ul>
+        <p class="note">El monto contra entrega se puede cubrir con financiamiento bancario. Yo lo acompaño en ese proceso y en todo el de compra.</p>
+      </div>
+      <div>
+        <figure class="plano"><img id="plano" src="img/eden-plano-1h-patio.jpg" alt="Plano de la unidad" loading="lazy"><figcaption id="planoCap"></figcaption></figure>
+        <ul class="spaces" id="spaces"></ul>
+      </div>
+    </div>
+
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="barlg"><span><i style="background:var(--gold)"></i>Reserva</span><span><i style="background:var(--teal)"></i>Completivo del 15%</span><span><i style="background:var(--cuo)"></i>21 cuotas (35%)</span><span><i style="background:var(--sand);box-shadow:inset 0 0 0 1px var(--line)"></i>Contra entrega (50%)</span></div>
+
+    <div class="ledger"><table class="lt" id="ledger"></table></div>
+    <div class="planfoot">
+      <p class="note" style="margin:0">Montos en dólares. Total pagado = lo acumulado hasta ese mes.</p>
+      <button type="button" class="btn2" id="print">Imprimir o guardar en PDF</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--sand)">
+  <div class="wrap next">
+    <div>
+      <h2 class="rule">¿Cuál de las unidades le llama más la atención?</h2>
+      <p class="lead" style="color:var(--ink)">Cuando lo decida, le confirmo la disponibilidad y lo acompaño en todo el proceso, desde la reserva hasta la entrega.</p>
+    </div>
+    <div>
+      <a class="btn" id="wa" href="https://wa.me/18295126019" target="_blank" rel="noopener">Escribirme por WhatsApp</a>
+      <p class="contact">Macarena Peña · Asesora inmobiliaria, RE/MAX Ocean<br>WhatsApp <span class="num">+1 829 512 6019</span> · macarenapena@remaxocean.net</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Precios, disponibilidad y mantenimiento actualizados a diciembre de 2026, sujetos a confirmación del desarrollador o del propietario. El mantenimiento de Eden Suites está por confirmar con el desarrollador; el rango indicado es una referencia de la zona.</p>
+    <p>Eden Suites: reserva de USD 2,000; 15% a la firma del contrato a los 30 días de la reserva (incluye la reserva); 35% en cuotas mensuales durante la construcción, la última un mes antes de la entrega; 50% contra entrega, estimada para octubre 2028. La reserva no es reembolsable. Los cargos bancarios y de transferencia corren por cuenta del comprador, y el recibo se emite por el monto que llegue a la cuenta de la constructora.</p>
+    <p>Corales de Palmaré: mantenimiento aproximado de US$1.5 por m². Imágenes y planos con fines ilustrativos.</p>
+  </div>
+</footer>
+
+<script>
+{
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const money=n=>{const r=Math.round(n*100)/100;return 'USD '+(Number.isInteger(r)?r.toLocaleString('en-US'):r.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))};
+const pct=x=>{const v=Math.round(x*1000)/10;return(Number.isInteger(v)?v:v.toFixed(1))+'%'};
+const ml=i=>MES[i%12]+' '+Math.floor(i/12);
+const ix=(y,m)=>y*12+m;
+
+/* Plan del desarrollador */
+const RES=2000,P_INI=.15,P_CON=.35,P_END=.50;
+const RES_DATE='1 de diciembre de 2026', FIRMA_DATE='31 de diciembre de 2026';
+const R=ix(2026,11), INI=ix(2026,11), FIRST=ix(2027,0), KEY=ix(2028,9), LAST=KEY-1;
+const N=LAST-FIRST+1; // 21 cuotas
+
+const LV={
+  p:{name:'1er nivel con patio',plano:'img/eden-plano-1h-patio.jpg',cap:'1 habitación y 1 baño · 65 m² de construcción, con balcón y 24 m² de patio privado. Plano ilustrativo.',
+     spaces:['Sala','Cocina abierta con comedor','Dormitorio con closet','Baño','Área de lavado','Balcón','Patio privado de 24 m²'],
+     or:{pool:{name:'Orientada a la piscina',price:134400},other:{name:'Vista trasera y a jardín',price:128100}}},
+  b:{name:'2do o 3er nivel con balcón',plano:'img/eden-plano-1h-balcon.jpg',cap:'1 habitación y 1 baño · 65 m² de construcción, con balcón privado. Plano ilustrativo.',
+     spaces:['Sala','Cocina abierta con comedor','Dormitorio con closet','Baño','Balcón privado'],
+     or:{pool:{name:'Orientada a la piscina',price:131250},other:{name:'Sin vista a la piscina',price:124950}}}
+};
+const plan=P=>{
+  const c=x=>Math.round(x*100)/100;
+  const ini=c(P*P_INI), con=c(P*P_CON), end=c(P*P_END), cuota=c(con/N);
+  return{P,ini,comp:c(ini-RES),con,end,cuota};
+};
+let st={lv:'p',or:'pool'};
+
+/* four-unit chooser */
+const ug=document.getElementById('ugrid');
+ug.innerHTML=['p','b'].map(l=>{const L=LV[l];return `<div class="ugrp"><h4>${L.name}</h4><p>${l==='p'?'Patio privado de 24 m²':'Balcón privado, sin patio'}</p>`+
+  ['pool','other'].map(o=>{const u=L.or[o],p=plan(u.price);return `<button type="button" class="ubtn" data-lv="${l}" data-or="${o}"><b>${u.name}</b><span class="p num">${money(u.price)}</span><small>Cuotas mensuales de <em class="num">${money(p.cuota)}</em></small></button>`}).join('')+'</div>'}).join('');
+ug.addEventListener('click',e=>{const b=e.target.closest('.ubtn');if(!b)return;st={lv:b.dataset.lv,or:b.dataset.or};sync();render();document.getElementById('plan').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+
+const sync=()=>{document.getElementById('lv-'+st.lv).checked=true;document.getElementById('or-'+st.or).checked=true};
+document.getElementById('segLv').addEventListener('change',e=>{st.lv=e.target.value;render()});
+document.getElementById('segOr').addEventListener('change',e=>{st.or=e.target.value;render()});
+
+function render(){
+  const L=LV[st.lv],u=L.or[st.or],p=plan(u.price);
+  document.querySelectorAll('[data-or]').forEach(s=>{if(s.tagName==='SPAN')s.textContent=L.or[s.dataset.or].name});
+  document.querySelectorAll('.ubtn').forEach(b=>b.classList.toggle('on',b.dataset.lv===st.lv&&b.dataset.or===st.or));
+  document.getElementById('rUnit').textContent=`${L.name} · ${u.name.toLowerCase()} · ${money(u.price)}`;
+  document.getElementById('rBig').innerHTML=money(p.cuota)+' <em>al mes</em>';
+  document.getElementById('rSub').textContent=`${N} cuotas, de ${ml(FIRST)} a ${ml(LAST)}`;
+  const rows=[
+    ['var(--gold)','Reserva',RES_DATE,money(RES),pct(RES/u.price)],
+    ['var(--teal)','Completivo del 15%','A la firma, a más tardar el '+FIRMA_DATE,money(p.comp),'inicial total '+money(p.ini)],
+    ['var(--cuo)',`${N} cuotas mensuales`,`${ml(FIRST)} a ${ml(LAST)}`,money(p.con),'35%'],
+    ['var(--sand);box-shadow:inset 0 0 0 1px var(--line)','Contra entrega',ml(KEY)+' (estimada)',money(p.end),'50%']
+  ];
+  document.getElementById('rRows').innerHTML=rows.map(([c,t,w,a,pc])=>`<li><i style="background:${c}"></i><b>${t}</b><span class="amt num">${a}</span><span class="when">${w}</span><span class="pct">${pc}</span></li>`).join('')+`<li class="tot"><span></span><b>Precio total</b><span class="amt num">${money(u.price)}</span></li>`;
+  const pl=document.getElementById('plano');pl.src=L.plano;pl.alt='Plano del apartamento de 1 habitación, '+L.name;
+  document.getElementById('planoCap').textContent=L.cap;
+  document.getElementById('spaces').innerHTML=L.spaces.map(s=>`<li>${s}</li>`).join('');
+  // bar
+  const w=x=>(x/u.price*100)+'%';
+  document.getElementById('bar').innerHTML=`<span style="width:${w(RES)};background:var(--gold)"></span><span style="width:${w(p.comp)};background:var(--teal)"></span><span style="width:${w(p.con)};background:var(--cuo)"></span><span style="width:${w(p.end)};background:var(--sand)"></span>`;
+  // ledger
+  let acc=0,h='<thead><tr><th>Fecha</th><th>Concepto</th><th>Monto</th><th>Total pagado</th></tr></thead><tbody>';
+  let yr=null;
+  const row=(i,date,label,amt,color,cls='')=>{
+    acc=Math.round((acc+amt)*100)/100;
+    const y=Math.floor(i/12);
+    if(y!==yr){yr=y;h+=`<tr class="yr"><td colspan="4">${y}</td></tr>`}
+    h+=`<tr class="${cls}"><td>${date}<small class="mc">${label}</small></td><td class="cc"><i style="background:${color}"></i>${label}</td><td class="num">${money(amt)}</td><td class="num acc">${money(acc)}<small>${pct(acc/u.price)}</small></td></tr>`;
+  };
+  row(R,'1 dic','Reserva',RES,'var(--gold)','hl');
+  row(INI,'31 dic','Completivo del 15% (firma)',p.comp,'var(--teal)','hl');
+  for(let k=0;k<N;k++){const i=FIRST+k;row(i,MES[i%12][0].toUpperCase()+MES[i%12].slice(1),`Cuota ${k+1} de ${N}`,p.cuota,'var(--cuo)')}
+  row(KEY,'Octubre','Contra entrega (estimada)',p.end,'var(--sand);box-shadow:inset 0 0 0 1px #cfc6b6','hl');
+  h+=`</tbody><tfoot><tr><td>Precio total</td><td class="cc"></td><td class="num">${money(u.price)}</td><td class="num">100%</td></tr></tfoot>`;
+  document.getElementById('ledger').innerHTML=h;
+}
+render();
+
+document.getElementById('print').addEventListener('click',()=>{document.body.classList.add('only-plan');window.print();setTimeout(()=>document.body.classList.remove('only-plan'),500)});
+
+/* nav highlight */
+const links=[...document.querySelectorAll('.links a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
+
+document.getElementById('wa').href='https://wa.me/18295126019?text='+encodeURIComponent('Hola Macarena, revisé la comparativa y el plan de pago de Eden Suites. Me interesa la unidad de ');
+}
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+  const el=document.getElementById('map');
+  if(!window.L){el.innerHTML='<p style="padding:20px">El mapa no cargó. Use los enlaces de Google Maps del cuadro comparativo.</p>';return}
+  const gm=(q,id)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+'&query_place_id='+id;
+  const P=[
+    {t:'S',n:'Serena Village',ll:[18.6008774,-68.4138516],u:gm('Serena Village Punta Cana','ChIJi1AXZu-TqI4R3Qrdj_8FwQA'),d:'Lista y amueblada · USD 135,000',dir:'left'},
+    {t:'P',n:'Palma del Este IV',ll:[18.6141412,-68.4162532],u:gm('Palma del Este IV Punta Cana','ChIJZ8YiNwCTqI4R0AZZXl_gmfs'),d:'Lista con título · desde USD 96,750',dir:'left'},
+    {t:'C',n:'Corales de Palmaré',ll:[18.6540833,-68.4431667],u:gm('Corales de Palmaré Village Punta Cana','ChIJG96BF3vrqI4RSsIa9NObd-w'),d:'En plano · junio 2027 · desde USD 114,999',dir:'right'},
+    {t:'E',n:'Eden Suites',ll:[18.6864123,-68.4251381],u:gm('Eden Suites El Cortecito','ChIJae5bEQDtqI4ROl_bCbQmipg'),d:'En plano · octubre 2028 · desde USD 124,950',dir:'right',x:'extra'}
+  ];
+  const Rf=[
+    {t:'D',n:'Downtown Punta Cana',ll:[18.6361299,-68.3975234],u:gm('Downtown Punta Cana','ChIJZ_pHnzCTqI4R-hZh4ZqWqrk')},
+    {t:'PUJ',n:'Aeropuerto',ll:[18.5623134,-68.3676862],u:gm('Punta Cana International Airport','ChIJiY_kLBeSqI4RjA8X2iSmepU')}
+  ];
+  const map=L.map(el,{scrollWheelZoom:false});
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+  const pts=[];
+  P.forEach(p=>{
+    const m=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${p.x||''}"><span>${p.t}</span></div>`,iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-30]})}).addTo(map);
+    m.bindTooltip(p.n,{permanent:true,direction:p.dir,offset:p.dir==='left'?[-14,-18]:[14,-18],className:'tip'});
+    m.bindPopup(`<b>${p.n}</b><br>${p.d}<br><a href="${p.u}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
+    pts.push(p.ll);
+  });
+  Rf.forEach(p=>{
+    const m=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ref"><span>${p.t}</span></div>`,iconSize:[26,26],iconAnchor:[13,26],popupAnchor:[0,-24]})}).addTo(map);
+    m.bindTooltip(p.n,{permanent:true,direction:'right',offset:[10,-14],className:'tip'});
+    m.bindPopup(`<b>${p.n}</b><br><a href="${p.u}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
+    pts.push(p.ll);
+  });
+  map.fitBounds(pts,{padding:[40,40]});
+})();
+</script>
+</body>
+</html>
