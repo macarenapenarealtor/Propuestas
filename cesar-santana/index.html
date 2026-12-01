@@ -61,7 +61,7 @@ h3{font-size:clamp(24px,2.8vw,32px)}
 .cpanel h1{font-size:clamp(36px,5vw,60px);color:#fff}
 .cpanel .kick{color:#9fd3c9}
 .cpanel p{margin:14px 0 0;max-width:58ch;color:#d4e6e2}
-@media(min-width:900px){.cpanel{position:absolute;left:max(5vw,18px);bottom:0;max-width:640px;padding:34px 38px 36px}}
+@media(min-width:900px){.cpanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:end;padding:34px max(5vw,18px) 38px}.cpanel .kick{grid-column:1/-1}.cpanel p{margin:0 0 6px}}
 .seek{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .seek span{display:inline-flex;align-items:center;gap:8px;background:var(--sand);border-radius:30px;padding:8px 14px;font-size:14px}
 .seek b{font-weight:600;color:var(--teal)}
