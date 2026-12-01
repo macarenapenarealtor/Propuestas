@@ -284,6 +284,7 @@ figure{margin:0}
 .pin.ref{background:#6f7b7a;width:26px;height:26px}
 .pin.ref span{font-size:10px}
 .leaflet-tooltip.tip{font:500 13px Poppins,sans-serif;color:var(--ink);border:0;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.18);padding:4px 8px}
+.leaflet-tile-pane{filter:saturate(.8)}
 .leaflet-popup-content{font:14px/1.45 Poppins,sans-serif}
 .foot-note{font-size:13px;color:var(--soft);margin-top:10px}
 /* next */
@@ -1115,7 +1116,7 @@ document.getElementById('wa').href='https://wa.me/18295126019?text='+encodeURICo
     {t:'PUJ',n:'Aeropuerto',ll:[18.5623134,-68.3676862],u:gm('Punta Cana International Airport','ChIJiY_kLBeSqI4RjA8X2iSmepU')}
   ];
   const map=L.map(el,{scrollWheelZoom:false});
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
   const pts=[];
   P.forEach(p=>{
     const m=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${p.x||''}"><span>${p.t}</span></div>`,iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-30]})}).addTo(map);
