@@ -332,6 +332,7 @@ html{scroll-padding-top:var(--navh)}
 .place .term b{color:#fff}
 .chiph{margin:16px 0 0;font:600 10.5px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--teal2)}
 .chiph+.amenchips{margin-top:8px}
+@media(min-width:960px){.sgrid.wide-l{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
 .amgrid{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .amgrid li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.3}
 .amgrid .ic{width:20px;height:20px;color:var(--teal2);flex:none}
@@ -532,37 +533,17 @@ footer p{margin:0 0 7px;max-width:110ch}
     </div>
   </section>
   <section class="slide band">
-    <div class="wrap sgrid">
+    <div class="wrap sgrid wide-l">
       <div>
-        <p class="kick">El proyecto</p>
-        <h3 class="rule">Un núcleo verde con dos piscinas</h3>
-        <p class="lead">Salir caminando a la playa de Bávaro en cinco minutos, con restaurantes y cafés alrededor. Eden Suites gira en torno a un gran núcleo verde tropical con dos piscinas, gazebo con lounge, bar y BBQ.</p>
-        <div class="facts">
-          <div><svg class="ic"><use href="#i-wave"/></svg><b>5 min caminando</b><span>A la playa de Bávaro</span></div>
-          <div><svg class="ic"><use href="#i-bell"/></svg><b>Lobby con recepción</b><span>Como llegar a un hotel</span></div>
-          <div><svg class="ic"><use href="#i-sun"/></svg><b>2 piscinas</b><span>Gazebo, bar y BBQ</span></div>
-          <div><svg class="ic"><use href="#i-home"/></svg><b>Renta corta</b><span>Zona de alta demanda</span></div>
-        </div>
+        <p class="kick">El proyecto y sus amenidades</p>
+        <h3 class="rule">Vida de hotel, a pasos de la playa</h3>
+        <p class="lead">Eden Suites gira en torno a un gran núcleo verde tropical, a 5 minutos caminando de la playa de Bávaro, con restaurantes y cafés alrededor. Es justo lo que más busca quien renta en Punta Cana.</p>
+        <ul class="amgrid"><li><svg class="ic"><use href="#i-check"/></svg><span>2 piscinas con asoleaderos</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Gazebo con doble lounge</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Bar y área de BBQ</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Lobby con recepción</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Gimnasio</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Gran área verde tropical</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Ascensor en cada bloque</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>La playa a 5 min caminando</span></li></ul>
       </div>
       <div class="gal one">
         <div class="strip">
           <figure><img src="img/eden-portada.jpg" style="object-position:50% 100%" alt="Piscina entre los edificios" loading="lazy"><span class="chip">Eden Suites</span></figure>
           <figure><img src="img/eden-fachada.jpg" alt="Edificios de Eden Suites entre palmeras" loading="lazy"><span class="chip">Fachada</span></figure>
-        </div>
-        <div class="galnav"><small>Imágenes ilustrativas del desarrollador</small><div><button type="button" data-dir="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-dir="1" aria-label="Foto siguiente">&#8594;</button></div></div>
-      </div>
-    </div>
-  </section>
-  <section class="slide band alt">
-    <div class="wrap sgrid">
-      <div>
-        <p class="kick">Amenidades · Vida de hotel</p>
-        <h3 class="rule">Vida de hotel, a pasos de la playa</h3>
-        <p class="lead">Lo que van a disfrutar usted y su esposa cada vez que vengan, y lo que más valoran sus huéspedes cuando lo rentan.</p>
-        <ul class="amgrid"><li><svg class="ic"><use href="#i-check"/></svg><span>2 piscinas con asoleaderos</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Gazebo con doble lounge</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Bar y área de BBQ</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Lobby con recepción</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Gimnasio</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Gran área verde tropical</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Ascensor en cada bloque</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>La playa a 5 min caminando</span></li></ul>
-      </div>
-      <div class="gal one">
-        <div class="strip">
           <figure><img src="img/eden-piscina.jpg" alt="Piscina con asoleaderos" loading="lazy"><span class="chip">Piscina</span></figure>
           <figure><img src="img/eden-gazebo.jpg" alt="Gazebo y piscinas vistos desde arriba" loading="lazy"><span class="chip">Gazebo y piscinas</span></figure>
           <figure><img src="img/eden-lobby.jpg" alt="Lobby con recepción" loading="lazy"><span class="chip">Lobby</span></figure>
@@ -572,7 +553,7 @@ footer p{margin:0 0 7px;max-width:110ch}
       </div>
     </div>
   </section>
-  <section class="slide band">
+  <section class="slide band alt">
     <div class="wrap sgrid">
       <figure class="plano"><img id="edenPlano" src="img/eden-plano-1h-balcon.jpg" alt="Plano del apartamento de 1 habitación con balcón" loading="lazy"></figure>
       <div>
@@ -585,7 +566,7 @@ footer p{margin:0 0 7px;max-width:110ch}
       </div>
     </div>
   </section>
-  <section class="slide band alt">
+  <section class="slide band">
     <div class="wrap">
       <p class="kick">Eden Suites</p>
       <h3 class="rule">Su plan de pago</h3>
@@ -621,38 +602,18 @@ footer p{margin:0 0 7px;max-width:110ch}
     </div>
   </section>
   <section class="slide band">
-    <div class="wrap sgrid">
+    <div class="wrap sgrid wide-l">
       <div>
-        <p class="kick">El proyecto</p>
-        <h3 class="rule">Con vista al golf y al lago</h3>
-        <p class="lead">Sun Garden está dentro de Coral Golf Resort, una comunidad con campo de golf de 18 hoyos, un lago de 49,000 m², casa club, canchas de pádel y tenis, y su propio hotel. El proyecto suma rooftop bar, swim up, spa y coworking.</p>
-        <div class="facts">
-          <div><svg class="ic"><use href="#i-sun"/></svg><b>Vista al golf y al lago</b><span>En las 192 unidades</span></div>
-          <div><svg class="ic"><use href="#i-wave"/></svg><b>Swim up y pool bar</b><span>Rooftop con bar panorámico</span></div>
-          <div><svg class="ic"><use href="#i-home"/></svg><b>Gestión vacacional</b><span>Opcional</span></div>
-          <div><svg class="ic"><use href="#i-key"/></svg><b>Pearl Beach Club</b><span>Tarifa preferencial y transporte</span></div>
-        </div>
+        <p class="kick">El proyecto y sus amenidades</p>
+        <h3 class="rule">Vida de resort: golf, lago y club de playa</h3>
+        <p class="lead">Sun Garden está dentro de Coral Golf Resort, con vista al golf y al lago en sus 192 unidades, y la gestión vacacional es opcional.</p>
+        <p class="amh">En Sun Garden</p><ul class="amgrid"><li><svg class="ic"><use href="#i-check"/></svg><span>Swim up y pool bar</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Rooftop bar panorámico</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Spa</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Gimnasio</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Coworking y cafetería</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Lobby</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Área para niños</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Área para mascotas</span></li></ul><p class="amh">En Coral Golf Resort</p><ul class="amgrid"><li><svg class="ic"><use href="#i-check"/></svg><span>Golf de 18 hoyos</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Lago de 49,000 m²</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Casa club de 20,000 m²</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Pádel, tenis y fútbol</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>La Coralina: restaurante y playa</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Pearl Beach Club con tarifa preferencial</span></li></ul>
       </div>
       <div class="gal one">
         <div class="strip">
           <figure><img src="img/sun-golf.jpg" alt="Vista aérea junto al campo de golf" loading="lazy"><span class="chip">Junto al golf</span></figure>
           <figure><img src="img/sun-lago.jpg" alt="Edificios frente al lago al atardecer" loading="lazy"><span class="chip">El lago</span></figure>
           <figure><img src="img/sun-edificios.jpg" alt="Edificios entre palmeras" loading="lazy"><span class="chip">Edificios</span></figure>
-        </div>
-        <div class="galnav"><small>Renders del desarrollador con fines ilustrativos</small><div><button type="button" data-dir="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-dir="1" aria-label="Foto siguiente">&#8594;</button></div></div>
-      </div>
-    </div>
-  </section>
-  <section class="slide band alt">
-    <div class="wrap sgrid">
-      <div>
-        <p class="kick">Amenidades · Vida de hotel</p>
-        <h3 class="rule">Vida de resort: golf, lago y club de playa</h3>
-        <p class="lead">Las amenidades del proyecto, más las de Coral Golf Resort.</p>
-        <p class="amh">En Sun Garden</p><ul class="amgrid"><li><svg class="ic"><use href="#i-check"/></svg><span>Swim up y pool bar</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Rooftop bar con vista panorámica</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Spa</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Gimnasio</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Coworking y cafetería</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Lobby</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Área para niños</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Área para mascotas</span></li></ul><p class="amh">En Coral Golf Resort</p><ul class="amgrid"><li><svg class="ic"><use href="#i-check"/></svg><span>Golf de 18 hoyos</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Lago de 49,000 m²</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Casa club de 20,000 m²</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Pádel, tenis y fútbol</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>La Coralina: restaurante y piscina estilo playa</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Pearl Beach Club con tarifa preferencial</span></li></ul>
-      </div>
-      <div class="gal one">
-        <div class="strip">
           <figure><img src="img/sun-rooftop.jpg" alt="Rooftop bar" loading="lazy"><span class="chip">Rooftop bar</span></figure>
           <figure><img src="img/sun-vista.jpg" alt="Piscina con vista al golf y al lago" loading="lazy"><span class="chip">Swim up</span></figure>
           <figure><img src="img/sun-piscina.jpg" alt="Piscina" loading="lazy"><span class="chip">Piscina</span></figure>
@@ -664,7 +625,7 @@ footer p{margin:0 0 7px;max-width:110ch}
       </div>
     </div>
   </section>
-  <section class="slide band">
+  <section class="slide band alt">
     <div class="wrap sgrid">
       <div class="gal one">
         <div class="strip">
@@ -686,7 +647,7 @@ footer p{margin:0 0 7px;max-width:110ch}
       </div>
     </div>
   </section>
-  <section class="slide band alt">
+  <section class="slide band">
     <div class="wrap">
       <p class="kick">Sun Garden</p>
       <h3 class="rule">Su plan de pago</h3>
@@ -723,38 +684,18 @@ footer p{margin:0 0 7px;max-width:110ch}
     </div>
   </section>
   <section class="slide band">
-    <div class="wrap sgrid">
+    <div class="wrap sgrid wide-l">
       <div>
-        <p class="kick">El proyecto</p>
-        <h3 class="rule">Residencial boutique de 89 unidades</h3>
-        <p class="lead">Naviva tiene diseño biofílico, que integra la naturaleza en cada espacio. Suma piscina infinity en el rooftop, spa, área wellness y coworking, a un minuto de Caribbean Lake Park.</p>
-        <div class="facts">
-          <div><svg class="ic"><use href="#i-sun"/></svg><b>Piscina infinity</b><span>En el rooftop</span></div>
-          <div><svg class="ic"><use href="#i-wave"/></svg><b>Swim up</b><span>En el nivel 1</span></div>
-          <div><svg class="ic"><use href="#i-bell"/></svg><b>Spa y wellness</b><span>Gimnasio y coworking</span></div>
-          <div><svg class="ic"><use href="#i-shield"/></svg><b>CONFOTUR</b><span>Clasifica para sus beneficios</span></div>
-        </div>
+        <p class="kick">El proyecto y sus amenidades</p>
+        <h3 class="rule">Residencial boutique con amenidades de hotel</h3>
+        <p class="lead">Solo 89 unidades, con diseño biofílico que integra la naturaleza en cada espacio, a un minuto de Caribbean Lake Park. Clasifica para CONFOTUR.</p>
+        <ul class="amgrid"><li><svg class="ic"><use href="#i-check"/></svg><span>Piscina infinity en el rooftop</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Piscina con swim up</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Spa</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Área wellness</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Gimnasio equipado</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Área de bar y lounge</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Lobby elegante</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Coworking</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Kids lounge</span></li></ul>
       </div>
       <div class="gal one">
         <div class="strip">
           <figure><img src="img/nav-fachada.jpg" alt="Fachada de Naviva" loading="lazy"><span class="chip">Fachada</span></figure>
           <figure><img src="img/nav-piscina-aerea.jpg" alt="Piscina vista desde arriba" loading="lazy"><span class="chip">Vista aérea</span></figure>
           <figure><img src="img/nav-interior.jpg" alt="Sala con terraza" loading="lazy"><span class="chip">Interior</span></figure>
-        </div>
-        <div class="galnav"><small>Renders del desarrollador con fines ilustrativos</small><div><button type="button" data-dir="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-dir="1" aria-label="Foto siguiente">&#8594;</button></div></div>
-      </div>
-    </div>
-  </section>
-  <section class="slide band alt">
-    <div class="wrap sgrid">
-      <div>
-        <p class="kick">Amenidades · Vida de hotel</p>
-        <h3 class="rule">Bienestar en un residencial boutique</h3>
-        <p class="lead">Pocas unidades y amenidades de hotel: menos gente para compartirlas.</p>
-        <ul class="amgrid"><li><svg class="ic"><use href="#i-check"/></svg><span>Piscina infinity en el rooftop</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Piscina con swim up</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Spa</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Área wellness</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Gimnasio equipado</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Área de bar y lounge</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Lobby elegante</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Coworking</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Kids lounge</span></li></ul>
-      </div>
-      <div class="gal one">
-        <div class="strip">
           <figure><img src="img/nav-piscina.jpg" alt="Apartamentos frente a la piscina" loading="lazy"><span class="chip">Piscina</span></figure>
           <figure><img src="img/nav-lobby.jpg" alt="Lobby" loading="lazy"><span class="chip">Lobby</span></figure>
           <figure><img src="img/nav-bar.jpg" alt="Área de bar entre jardines" loading="lazy"><span class="chip">Área de bar</span></figure>
@@ -763,7 +704,7 @@ footer p{margin:0 0 7px;max-width:110ch}
       </div>
     </div>
   </section>
-  <section class="slide band">
+  <section class="slide band alt">
     <div class="wrap sgrid">
       <figure class="plano"><img src="img/nav-plano-b.jpg" alt="Plano del apartamento B de 1 habitación más estudio" loading="lazy"></figure>
       <div>
@@ -776,7 +717,7 @@ footer p{margin:0 0 7px;max-width:110ch}
       </div>
     </div>
   </section>
-  <section class="slide band alt">
+  <section class="slide band">
     <div class="wrap">
       <p class="kick">Naviva</p>
       <h3 class="rule">Su plan de pago</h3>
@@ -811,38 +752,18 @@ footer p{margin:0 0 7px;max-width:110ch}
     </div>
   </section>
   <section class="slide band">
-    <div class="wrap sgrid">
+    <div class="wrap sgrid wide-l">
       <div>
-        <p class="kick">El proyecto</p>
+        <p class="kick">El proyecto y sus amenidades</p>
         <h3 class="rule">Vida de hotel, de verdad</h3>
-        <p class="lead">Usted es dueño de una suite frente al lago, operada por INNSiDE by Meliá, y Meliá se encarga de rentarla. El centro de convenciones de más de 1,500 m² suma huéspedes de negocios al turismo de temporada.</p>
-        <div class="facts">
-          <div><svg class="ic"><use href="#i-bell"/></svg><b>INNSiDE by Meliá</b><span>Opera y renta su suite</span></div>
-          <div><svg class="ic"><use href="#i-key"/></svg><b>Meliá Rewards Golden</b><span>Más de 380 hoteles en el mundo</span></div>
-          <div><svg class="ic"><use href="#i-users"/></svg><b>Centro de convenciones</b><span>Más de 1,500 m²</span></div>
-          <div><svg class="ic"><use href="#i-area"/></svg><b>15,000 m²</b><span>De zonas comunes</span></div>
-        </div>
+        <p class="lead">Un ecosistema de bienestar: usted es dueño de una suite frente al lago, operada por INNSiDE by Meliá, que se encarga de rentarla, y recibe la membresía Meliá Rewards Golden. Son 15,000 m² de zonas comunes.</p>
+        <p class="amh">Bienestar y ocio</p><ul class="amgrid"><li><svg class="ic"><use href="#i-check"/></svg><span>Gimnasio equipado</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Piscinas y piscina infantil</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>2 restaurantes</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Gastrobar y lounge bar</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Club nocturno exclusivo</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Rooftop</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Centro de convenciones</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Área de juegos infantiles</span></li></ul><p class="amh">Atracciones acuáticas</p><ul class="amgrid"><li><svg class="ic"><use href="#i-check"/></svg><span>Esquí acuático</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Paddle surf y flyboard</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Linderos con lagos naturales</span></li></ul>
       </div>
       <div class="gal one">
         <div class="strip">
           <figure><img src="img/oas-aerea.jpg" alt="Vista aérea frente al lago" loading="lazy"><span class="chip">Frente al lago</span></figure>
           <figure><img src="img/oas-noche.jpg" alt="El hotel de noche" loading="lazy"><span class="chip">De noche</span></figure>
           <figure><img src="img/oas-hero.jpg" alt="El hotel frente al lago" loading="lazy"><span class="chip">Oasis Lake II</span></figure>
-        </div>
-        <div class="galnav"><small>Renders del desarrollador con fines ilustrativos</small><div><button type="button" data-dir="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-dir="1" aria-label="Foto siguiente">&#8594;</button></div></div>
-      </div>
-    </div>
-  </section>
-  <section class="slide band alt">
-    <div class="wrap sgrid">
-      <div>
-        <p class="kick">Amenidades · Vida de hotel</p>
-        <h3 class="rule">Un ecosistema de bienestar</h3>
-        <p class="lead">15,000 m² de zonas comunes diseñadas para el disfrute absoluto.</p>
-        <p class="amh">Bienestar y ocio</p><ul class="amgrid"><li><svg class="ic"><use href="#i-check"/></svg><span>Gimnasio equipado</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Piscinas y piscina infantil</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>2 restaurantes</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Gastrobar y lounge bar</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Club nocturno exclusivo</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Rooftop</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Centro de convenciones</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Área de juegos infantiles</span></li></ul><p class="amh">Atracciones acuáticas</p><ul class="amgrid"><li><svg class="ic"><use href="#i-check"/></svg><span>Esquí acuático</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Paddle surf y flyboard</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Linderos con lagos naturales</span></li></ul>
-      </div>
-      <div class="gal one">
-        <div class="strip">
           <figure><img src="img/oas-piscina.jpg" alt="Piscina frente al hotel" loading="lazy"><span class="chip">Piscina</span></figure>
           <figure><img src="img/oas-asoleadero.jpg" alt="Asoleadero frente al lago" loading="lazy"><span class="chip">Asoleadero</span></figure>
           <figure><img src="img/oas-lounge.jpg" alt="Open living lounge" loading="lazy"><span class="chip">Lounge</span></figure>
@@ -854,7 +775,7 @@ footer p{margin:0 0 7px;max-width:110ch}
       </div>
     </div>
   </section>
-  <section class="slide band">
+  <section class="slide band alt">
     <div class="wrap sgrid">
       <figure class="plano"><img id="osImg" src="img/oas-plano-t01b.jpg" alt="Plano de la suite" loading="lazy"><figcaption id="osCap"></figcaption></figure>
       <div>
@@ -867,7 +788,7 @@ footer p{margin:0 0 7px;max-width:110ch}
       </div>
     </div>
   </section>
-  <section class="slide band alt">
+  <section class="slide band">
     <div class="wrap">
       <p class="kick">Oasis Lake II</p>
       <h3 class="rule">Su plan de pago</h3>
