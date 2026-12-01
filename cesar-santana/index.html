@@ -83,12 +83,12 @@ h3{font-size:clamp(24px,2.8vw,32px)}
 /* option chapter */
 .ohero{position:relative;background:var(--teal)}
 .ohero img{width:100%;height:clamp(280px,46vw,560px);object-fit:cover}
-.otag{position:absolute;top:18px;left:max(5vw,18px);background:#fff;color:var(--teal);font:600 10.5px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:9px 14px;border-radius:30px}
-.obox{background:var(--teal);color:#fff;padding:22px 26px 24px}
+.otag{display:inline-block;background:#fff;color:var(--teal);font:600 10.5px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:9px 14px;border-radius:30px;margin-bottom:14px}
+.obox{background:var(--teal);color:#fff;padding:22px max(5vw,18px) 24px}
 .obox h2{color:#fff;font-weight:600;font-size:clamp(30px,3.6vw,42px);line-height:1.08}
 .obox .loc{font:600 10px/1 Montserrat,sans-serif;letter-spacing:.42em;color:#bfe1da;margin-top:10px}
 .obox .by{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.3);font-size:13px;color:#d4e6e2}
-@media(min-width:760px){.obox{position:absolute;top:0;right:max(5vw,18px);width:min(330px,40%)}}
+@media(min-width:760px){.obox{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:end;padding:28px max(5vw,18px) 30px}.obox .otag{grid-column:1/-1;justify-self:start}.obox h2,.obox .loc{grid-column:1}.obox .by{grid-column:2;grid-row:2/4;margin-top:0;padding:0 0 2px 24px;border-top:0;border-left:1px solid rgba(255,255,255,.3);font-size:14px}}
 .intro{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
 @media(min-width:960px){.intro{grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:start}}
 .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:22px}
@@ -399,8 +399,7 @@ footer p{margin:0 0 7px;max-width:110ch}
 <article id="eden">
   <div class="ohero">
     <img src="img/eden-hero.jpg" alt="Piscina y gazebo de Eden Suites" loading="lazy">
-    <span class="otag">Opción 1 · El Cortecito</span>
-    <div class="obox"><h2>Eden Suites</h2><div class="loc">EL CORTECITO</div><div class="by">En plano · Entrega octubre 2028</div></div>
+    <div class="obox"><span class="otag">Opción 1 · El Cortecito</span><h2>Eden Suites</h2><div class="loc">EL CORTECITO</div><div class="by">En plano · Entrega octubre 2028</div></div>
   </div>
   <section class="band">
     <div class="wrap intro">
@@ -487,8 +486,7 @@ footer p{margin:0 0 7px;max-width:110ch}
 <article id="sun">
   <div class="ohero">
     <img src="img/sun-hero.jpg" alt="Piscina de Sun Garden frente a los edificios" loading="lazy">
-    <span class="otag">Opción 2 · Cabeza de Toro</span>
-    <div class="obox"><h2>Sun Garden</h2><div class="loc">CORAL GOLF RESORT</div><div class="by">En plano · Entrega septiembre 2028 o enero 2029</div></div>
+    <div class="obox"><span class="otag">Opción 2 · Cabeza de Toro</span><h2>Sun Garden</h2><div class="loc">CORAL GOLF RESORT</div><div class="by">En plano · Entrega septiembre 2028 o enero 2029</div></div>
   </div>
   <section class="band">
     <div class="wrap intro">
@@ -592,8 +590,7 @@ footer p{margin:0 0 7px;max-width:110ch}
 <article id="naviva">
   <div class="ohero">
     <img src="img/nav-piscina.jpg" alt="Apartamentos de Naviva frente a la piscina" loading="lazy">
-    <span class="otag">Opción 3 · Downtown</span>
-    <div class="obox"><h2>Naviva</h2><div class="loc">DOWNTOWN PUNTA CANA</div><div class="by">En plano · Entrega diciembre 2028</div></div>
+    <div class="obox"><span class="otag">Opción 3 · Downtown</span><h2>Naviva</h2><div class="loc">DOWNTOWN PUNTA CANA</div><div class="by">En plano · Entrega diciembre 2028</div></div>
   </div>
   <section class="band">
     <div class="wrap intro">
@@ -686,8 +683,7 @@ footer p{margin:0 0 7px;max-width:110ch}
 <article id="oasis">
   <div class="ohero">
     <img src="img/oas-lago.jpg" alt="Oasis Lake frente al lago" loading="lazy">
-    <span class="otag">Opción 4 · Downtown</span>
-    <div class="obox"><h2>Oasis Lake</h2><div class="loc">CARIBBEAN LAKE PARK</div><div class="by">Operado por INNSiDE by Meliá</div></div>
+    <div class="obox"><span class="otag">Opción 4 · Downtown</span><h2>Oasis Lake</h2><div class="loc">CARIBBEAN LAKE PARK</div><div class="by">Operado por INNSiDE by Meliá</div></div>
   </div>
   <section class="band">
     <div class="wrap intro">
