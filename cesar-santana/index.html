@@ -278,6 +278,7 @@ figure{margin:0}
 .cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
 .cmp td.x{background:var(--sand2);color:var(--soft)}
 .cmp a{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.omap{height:clamp(240px,26vw,340px);background:var(--sand);z-index:1}
 #map{height:clamp(360px,50vw,520px);border-radius:12px;margin-top:24px;background:var(--sand);z-index:1}
 .pin{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--teal);border:2.5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3)}
 .pin span{transform:rotate(45deg);color:#fff;font:600 13px Poppins,sans-serif}
@@ -401,6 +402,7 @@ footer p{margin:0 0 7px;max-width:110ch}
     <img src="img/eden-hero.jpg" style="object-position:50% 100%" alt="Piscina y jardines de Eden Suites entre los edificios" loading="lazy">
     <div class="obox"><span class="otag">Opción 1 · El Cortecito</span><h2>Eden Suites</h2><div class="loc">EL CORTECITO</div><div class="by">En plano · Entrega octubre 2028</div></div>
   </div>
+  <div class="omap" data-omap="eden" role="region" aria-label="Mapa con la ubicación de Eden Suites"></div>
   <section class="band">
     <div class="wrap intro">
       <div>
@@ -488,6 +490,7 @@ footer p{margin:0 0 7px;max-width:110ch}
     <img src="img/sun-hero.jpg" alt="Piscina de Sun Garden frente a los edificios" loading="lazy">
     <div class="obox"><span class="otag">Opción 2 · Cabeza de Toro</span><h2>Sun Garden</h2><div class="loc">CORAL GOLF RESORT</div><div class="by">En plano · Entrega septiembre 2028 o enero 2029</div></div>
   </div>
+  <div class="omap" data-omap="sun" role="region" aria-label="Mapa con la ubicación de Sun Garden"></div>
   <section class="band">
     <div class="wrap intro">
       <div>
@@ -592,6 +595,7 @@ footer p{margin:0 0 7px;max-width:110ch}
     <img src="img/nav-piscina.jpg" alt="Apartamentos de Naviva frente a la piscina" loading="lazy">
     <div class="obox"><span class="otag">Opción 3 · Downtown</span><h2>Naviva</h2><div class="loc">DOWNTOWN PUNTA CANA</div><div class="by">En plano · Entrega diciembre 2028</div></div>
   </div>
+  <div class="omap" data-omap="naviva" role="region" aria-label="Mapa con la ubicación de Naviva"></div>
   <section class="band">
     <div class="wrap intro">
       <div>
@@ -685,6 +689,7 @@ footer p{margin:0 0 7px;max-width:110ch}
     <img src="img/oas-lago.jpg" alt="Oasis Lake frente al lago" loading="lazy">
     <div class="obox"><span class="otag">Opción 4 · Downtown</span><h2>Oasis Lake</h2><div class="loc">CARIBBEAN LAKE PARK</div><div class="by">Operado por INNSiDE by Meliá</div></div>
   </div>
+  <div class="omap" data-omap="oasis" role="region" aria-label="Mapa con la ubicación de Oasis Lake"></div>
   <section class="band">
     <div class="wrap intro">
       <div>
@@ -1138,13 +1143,13 @@ document.getElementById('wa').href='https://wa.me/18295126019?text='+encodeURICo
 <script>
 (function(){
   const el=document.getElementById('map');
-  if(!window.L){el.innerHTML='<p style="padding:20px">El mapa no cargó. Use los enlaces de Google Maps de la tabla.</p>';return}
+  if(!window.L){document.querySelectorAll('[data-omap]').forEach(d=>d.remove());el.innerHTML='<p style="padding:20px">El mapa no cargó. Use los enlaces de Google Maps de la tabla.</p>';return}
   const gm=(q,id)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+'&query_place_id='+id;
   const P=[
-    {t:'1',n:'Eden Suites',ll:[18.6864123,-68.4251381],u:gm('Eden Suites El Cortecito','ChIJae5bEQDtqI4ROl_bCbQmipg'),d:'El Cortecito · octubre 2028 · desde USD 124,950',dir:'right'},
-    {t:'2',n:'Sun Garden',ll:[18.6134598,-68.3726246],u:gm('Sun Garden Punta Cana','ChIJ6UIKagCTqI4RWoXv9rhh7to'),d:'Coral Golf Resort · sept 2028 o ene 2029 · desde USD 159,500',dir:'right'},
-    {t:'3',n:'Naviva',ll:[18.6400818,-68.3898041],u:gm('Naviva Residences Punta Cana','ChIJV_BJPQCTqI4RLwRSiwCaS8o'),d:'Downtown · diciembre 2028 · desde USD 206,000',dir:'right',near:true},
-    {t:'4',n:'Oasis Lake',ll:[18.6410017,-68.392009],u:gm('Oasis Lake Punta Cana','ChIJn2LN5aKTqI4RdnMPeeVBprI'),d:'Caribbean Lake Park · INNSiDE by Meliá · desde USD 265,000',dir:'left',near:true}
+    {t:'1',k:'eden',n:'Eden Suites',ll:[18.6864123,-68.4251381],u:gm('Eden Suites El Cortecito','ChIJae5bEQDtqI4ROl_bCbQmipg'),d:'El Cortecito · octubre 2028 · desde USD 124,950',dir:'right'},
+    {t:'2',k:'sun',n:'Sun Garden',ll:[18.6134598,-68.3726246],u:gm('Sun Garden Punta Cana','ChIJ6UIKagCTqI4RWoXv9rhh7to'),d:'Coral Golf Resort · sept 2028 o ene 2029 · desde USD 159,500',dir:'right'},
+    {t:'3',k:'naviva',z:16,n:'Naviva',ll:[18.6400818,-68.3898041],u:gm('Naviva Residences Punta Cana','ChIJV_BJPQCTqI4RLwRSiwCaS8o'),d:'Downtown · diciembre 2028 · desde USD 206,000',dir:'right',near:true},
+    {t:'4',k:'oasis',z:16,n:'Oasis Lake',ll:[18.6410017,-68.392009],u:gm('Oasis Lake Punta Cana','ChIJn2LN5aKTqI4RdnMPeeVBprI'),d:'Caribbean Lake Park · INNSiDE by Meliá · desde USD 265,000',dir:'left',near:true}
   ];
   const R=[{t:'PUJ',n:'Aeropuerto',ll:[18.5623134,-68.3676862],u:gm('Punta Cana International Airport','ChIJiY_kLBeSqI4RjA8X2iSmepU')}];
   const map=L.map(el,{scrollWheelZoom:false});
@@ -1174,6 +1179,15 @@ document.getElementById('wa').href='https://wa.me/18295126019?text='+encodeURICo
   const sync=()=>{if(map.getZoom()>=15){map.removeLayer(pair);apart.addTo(map)}else{map.removeLayer(apart);pair.addTo(map)}};
   map.on('zoomend',sync);
   map.fitBounds(pts,{padding:[50,50]});
+  document.querySelectorAll('[data-omap]').forEach(box=>{
+    const p=P.find(x=>x.k===box.dataset.omap);if(!p)return;
+    const mm=L.map(box,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(mm);
+    mm.setView(p.ll,p.z||15);
+    const mk=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${p.x||''}"><span>${p.t}</span></div>`,iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-30]})}).addTo(mm);
+    mk.bindTooltip(p.n,{permanent:true,direction:'right',offset:[14,-18],className:'tip'});
+    mk.bindPopup(`<b>${p.n}</b><br>${p.d}<br><a href="${p.u}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
+  });
   sync();
 })();
 </script>

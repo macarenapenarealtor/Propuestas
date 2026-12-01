@@ -277,6 +277,7 @@ figure{margin:0}
 .cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
 .cmp td.x{background:var(--sand2);color:var(--soft)}
 .cmp a{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.omap{height:clamp(240px,26vw,340px);background:var(--sand);z-index:1}
 #map{height:clamp(360px,50vw,520px);border-radius:12px;margin-top:24px;background:var(--sand);z-index:1}
 .pin{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--teal);border:2.5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3)}
 .pin span{transform:rotate(45deg);color:#fff;font:600 13px Poppins,sans-serif}
@@ -389,6 +390,7 @@ footer p{margin:0 0 7px;max-width:110ch}
     <img src="img/serena-piscina.jpg" alt="Piscina tipo resort frente a los edificios de Serena Village" loading="lazy">
     <div class="obox"><span class="otag">Opción 1 · Lista y amueblada</span><h2>Serena Village</h2><div class="loc">PUNTA CANA</div><div class="by">Nuevo a estrenar · Fotos reales del apartamento</div></div>
   </div>
+  <div class="omap" data-omap="serena" role="region" aria-label="Mapa con la ubicación de Serena Village"></div>
   <section class="band">
     <div class="wrap intro">
       <div>
@@ -465,6 +467,7 @@ footer p{margin:0 0 7px;max-width:110ch}
     <img src="img/palma-hero.jpg" alt="Piscina de Palma del Este IV" loading="lazy">
     <div class="obox"><span class="otag">Opción 2 · Lista con título</span><h2>Palma del Este IV</h2><div class="loc">PUNTA CANA</div><div class="by">Listo para entrega · Residencial Pueblo Bávaro</div></div>
   </div>
+  <div class="omap" data-omap="palma" role="region" aria-label="Mapa con la ubicación de Palma del Este IV"></div>
   <section class="band">
     <div class="wrap intro">
       <div>
@@ -576,6 +579,7 @@ footer p{margin:0 0 7px;max-width:110ch}
     <img src="img/corales-hero.jpg" alt="Piscina principal de Corales de Palmaré" loading="lazy">
     <div class="obox"><span class="otag">Opción 3 · En plano</span><h2>Corales de Palmaré</h2><div class="loc">PUNTA CANA</div><div class="by">Primera etapa · Entrega junio 2027</div></div>
   </div>
+  <div class="omap" data-omap="corales" role="region" aria-label="Mapa con la ubicación de Corales de Palmaré"></div>
   <section class="band">
     <div class="wrap intro">
       <div>
@@ -671,6 +675,7 @@ footer p{margin:0 0 7px;max-width:110ch}
     <img src="img/eden-hero.jpg" alt="Piscina y gazebo de Eden Suites" loading="lazy">
     <div class="obox"><span class="otag" style="background:var(--gold);color:#fff">Opción adicional · Para inversión</span><h2>Eden Suites</h2><div class="loc">EL CORTECITO</div><div class="by">En plano · Entrega octubre 2028</div></div>
   </div>
+  <div class="omap" data-omap="eden" role="region" aria-label="Mapa con la ubicación de Eden Suites"></div>
   <section class="band">
     <div class="wrap intro">
       <div>
@@ -1070,13 +1075,13 @@ document.getElementById('wa').href='https://wa.me/18295126019?text='+encodeURICo
 <script>
 (function(){
   const el=document.getElementById('map');
-  if(!window.L){el.innerHTML='<p style="padding:20px">El mapa no cargó. Use los enlaces de Google Maps de la tabla.</p>';return}
+  if(!window.L){document.querySelectorAll('[data-omap]').forEach(d=>d.remove());el.innerHTML='<p style="padding:20px">El mapa no cargó. Use los enlaces de Google Maps de la tabla.</p>';return}
   const gm=(q,id)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+'&query_place_id='+id;
   const P=[
-    {t:'1',n:'Serena Village',ll:[18.6008774,-68.4138516],u:gm('Serena Village Punta Cana','ChIJi1AXZu-TqI4R3Qrdj_8FwQA'),d:'Lista y amueblada · USD 135,000',dir:'left'},
-    {t:'2',n:'Palma del Este IV',ll:[18.6141412,-68.4162532],u:gm('Palma del Este IV Punta Cana','ChIJZ8YiNwCTqI4R0AZZXl_gmfs'),d:'Lista con título · desde USD 96,750',dir:'left'},
-    {t:'3',n:'Corales de Palmaré',ll:[18.6540833,-68.4431667],u:gm('Corales de Palmaré Village Punta Cana','ChIJG96BF3vrqI4RSsIa9NObd-w'),d:'En plano · junio 2027 · desde USD 114,999',dir:'left'},
-    {t:'+',n:'Eden Suites',ll:[18.6864123,-68.4251381],u:gm('Eden Suites El Cortecito','ChIJae5bEQDtqI4ROl_bCbQmipg'),d:'En plano · octubre 2028 · desde USD 124,950',dir:'right',x:'extra'}
+    {t:'1',k:'serena',n:'Serena Village',ll:[18.6008774,-68.4138516],u:gm('Serena Village Punta Cana','ChIJi1AXZu-TqI4R3Qrdj_8FwQA'),d:'Lista y amueblada · USD 135,000',dir:'left'},
+    {t:'2',k:'palma',n:'Palma del Este IV',ll:[18.6141412,-68.4162532],u:gm('Palma del Este IV Punta Cana','ChIJZ8YiNwCTqI4R0AZZXl_gmfs'),d:'Lista con título · desde USD 96,750',dir:'left'},
+    {t:'3',k:'corales',n:'Corales de Palmaré',ll:[18.6540833,-68.4431667],u:gm('Corales de Palmaré Village Punta Cana','ChIJG96BF3vrqI4RSsIa9NObd-w'),d:'En plano · junio 2027 · desde USD 114,999',dir:'left'},
+    {t:'+',k:'eden',n:'Eden Suites',ll:[18.6864123,-68.4251381],u:gm('Eden Suites El Cortecito','ChIJae5bEQDtqI4ROl_bCbQmipg'),d:'En plano · octubre 2028 · desde USD 124,950',dir:'right',x:'extra'}
   ];
   const R=[
     {t:'D',n:'Downtown Punta Cana',ll:[18.6361299,-68.3975234],u:gm('Downtown Punta Cana','ChIJZ_pHnzCTqI4R-hZh4ZqWqrk')},
@@ -1098,6 +1103,15 @@ document.getElementById('wa').href='https://wa.me/18295126019?text='+encodeURICo
     pts.push(p.ll);
   });
   map.fitBounds(pts,{padding:[50,50]});
+  document.querySelectorAll('[data-omap]').forEach(box=>{
+    const p=P.find(x=>x.k===box.dataset.omap);if(!p)return;
+    const mm=L.map(box,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(mm);
+    mm.setView(p.ll,p.z||15);
+    const mk=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${p.x||''}"><span>${p.t}</span></div>`,iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-30]})}).addTo(mm);
+    mk.bindTooltip(p.n,{permanent:true,direction:'right',offset:[14,-18],className:'tip'});
+    mk.bindPopup(`<b>${p.n}</b><br>${p.d}<br><a href="${p.u}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
+  });
 })();
 </script>
 </body>
