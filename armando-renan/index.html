@@ -889,17 +889,6 @@ function Calc(root,id){
         </div>
         <div class="live-f"><button type="button" class="btn2" data-reset>Volver al plan estándar</button><small data-std></small></div>
       </details>
-      <div class="cal">
-        <h4>Sus pagos, mes a mes</h4>
-        <p data-caltxt></p>
-        <div class="grid" data-grid></div>
-        <div class="legend">
-          <span><i style="background:var(--gold)"></i>Reserva</span>
-          <span><i style="background:var(--teal)"></i>Inicial</span>
-          <span><i style="background:var(--cuo)"></i>Cuota</span>
-          <span><i style="background:#fff;box-shadow:inset 0 0 0 3px var(--teal)"></i>Entrega</span>
-        </div>
-      </div>
       <details class="detail">
         <summary>Ver y ajustar pago por pago</summary>
         <p class="hint" data-hint></p>
@@ -972,24 +961,6 @@ function Calc(root,id){
     ];
     $('[data-rows]').innerHTML=rows.map(([c,t,w,a,pc])=>`<li><i style="${c}"></i><b>${t}</b><span class="amt num">${a}</span><span class="when">${w}</span><span class="pct">${pc}</span></li>`).join('')+`<li class="tot"><span></span><b>Precio total</b><span class="amt num">${usd(m.P)}</span></li>`;
     const w=$('[data-warn]');w.hidden=!m.warn.length;w.innerHTML=m.warn.map(t=>`<p>${t}</p>`).join('');
-    $('[data-caltxt]').textContent=`${m.u.name}, ${m.u.sub.toLowerCase()}: ${usd(m.P)}. Entrega en ${cfg.keyTxt}.`;
-    // calendar
-    const y0=Math.floor(m.r/12),y1=Math.max(Math.floor(m.key/12),y0);
-    let g='<span></span>'+INI.map(l=>`<span class="m">${l}</span>`).join('');
-    const cm={};m.months.forEach((i,j)=>cm[i]=m.cuotas[j]);
-    for(let y=y0;y<=y1;y++){
-      g+=`<span class="y">${y}</span>`;
-      for(let mo=0;mo<12;mo++){
-        const i=idx(y,mo);const cls=['c'];let t=ms(i);
-        if(i===m.r){cls.push('res');t+=' · reserva '+usd(s.resAmt)}
-        if(i===m.ini){cls.push('ini');t+=' · inicial '+usd(m.comp)}
-        if(cm[i]!=null){cls.push(cm[i]>0?'cuo':'zero');if(m.locks[i]!=null)cls.push('lk');t+=' · cuota '+usd(cm[i])}
-        if(i===m.key){cls.push('key');t+=' · contra entrega '+usd(m.end)}
-        if(cls.length===1)cls.push('off');
-        g+=`<span class="${cls.join(' ')}" title="${t}"></span>`;
-      }
-    }
-    $('[data-grid]').innerHTML=g;
     // detail table
     const conPctTxt=pctTxt(m.conTarget/m.P);
     $('[data-hint]').textContent=`Cambie cualquier cuota y las demás se reparten solas para completar el ${conPctTxt} de construcción. Borre el monto para liberarla.`;

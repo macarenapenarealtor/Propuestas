@@ -303,7 +303,6 @@ footer p{margin:0 0 7px;max-width:110ch}
 /* additions: editable delivery, single-unit plans, suite picker, paired map pin */
 [hidden]{display:none!important}
 .fields label.full{grid-column:1/-1}
-.calnote{padding:22px 16px;border-radius:8px;background:var(--sand2);color:var(--soft);font-size:14px;text-align:center}
 .seg.suites{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .seg.suites label{min-height:0}
 .pin.dual{width:40px;height:40px}
@@ -941,17 +940,6 @@ function Calc(root,id){
         </div>
         <div class="live-f"><button type="button" class="btn2" data-reset>Volver al plan estándar</button><small data-std></small></div>
       </details>
-      <div class="cal">
-        <h4>Sus pagos, mes a mes</h4>
-        <p data-caltxt></p>
-        <div class="grid" data-grid></div>
-        <div class="legend" data-legend>
-          <span data-lres><i style="background:var(--gold)"></i>Reserva</span>
-          <span><i style="background:var(--teal)"></i>Inicial</span>
-          <span><i style="background:var(--cuo)"></i>Cuota</span>
-          <span><i style="background:#fff;box-shadow:inset 0 0 0 3px var(--teal)"></i>Entrega</span>
-        </div>
-      </div>
       <details class="detail" data-detail>
         <summary>Ver y ajustar pago por pago</summary>
         <p class="hint" data-hint></p>
@@ -1031,31 +1019,6 @@ function Calc(root,id){
     rows.push(['background:#fff;box-shadow:inset 0 0 0 3px var(--teal)','Contra entrega',m.noKey?'a la entrega':ml(m.key),usd(m.end),pctTxt(m.end/m.P)]);
     $('[data-rows]').innerHTML=rows.map(([c,t,w,a,pc])=>`<li><i style="${c}"></i><b>${t}</b><span class="amt num">${a}</span><span class="when">${w}</span><span class="pct">${pc}</span></li>`).join('')+`<li class="tot"><span></span><b>Precio total</b><span class="amt num">${usd(m.P)}</span></li>`;
     const w=$('[data-warn]');w.hidden=!m.warn.length;w.innerHTML=m.warn.map(t=>`<p>${t}</p>`).join('');
-    $('[data-caltxt]').textContent=m.noKey?`${m.u.name}: ${usd(m.P)}. Elija el mes de entrega para ver el calendario.`:`${m.u.name}, ${m.u.sub.charAt(0).toLowerCase()+m.u.sub.slice(1)}: ${usd(m.P)}. Entrega en ${ml(m.key)}.`;
-    $('[data-lres]').hidden=!hasRes;
-    // calendar
-    const grid=$('[data-grid]');
-    $('[data-legend]').hidden=m.noKey;
-    if(m.noKey){grid.className='calnote';grid.innerHTML='El calendario mes a mes aparece al elegir el mes de entrega.'}
-    else{
-      grid.className='grid';
-      const y0=Math.floor(m.r/12),y1=Math.max(Math.floor(m.key/12),y0);
-      let g='<span></span>'+INI.map(l=>`<span class="m">${l}</span>`).join('');
-      const cm={};m.months.forEach((i,j)=>cm[i]=m.cuotas[j]);
-      for(let y=y0;y<=y1;y++){
-        g+=`<span class="y">${y}</span>`;
-        for(let mo=0;mo<12;mo++){
-          const i=idx(y,mo);const cls=['c'];let t=ms(i);
-          if(i===m.r&&hasRes){cls.push('res');t+=' · reserva '+usd(s.resAmt)}
-          if(i===m.ini){cls.push('ini');t+=' · inicial '+usd(m.comp)}
-          if(cm[i]!=null){cls.push(cm[i]>0?'cuo':'zero');if(m.locks[i]!=null)cls.push('lk');t+=' · cuota '+usd(cm[i])}
-          if(i===m.key){cls.push('key');t+=' · contra entrega '+usd(m.end)}
-          if(cls.length===1)cls.push('off');
-          g+=`<span class="${cls.join(' ')}" title="${t}"></span>`;
-        }
-      }
-      grid.innerHTML=g;
-    }
     // detail table
     const det=$('[data-detail]');det.hidden=m.noKey;
     if(!m.noKey){
