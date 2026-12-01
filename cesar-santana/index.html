@@ -341,7 +341,17 @@ html{scroll-padding-top:var(--navh)}
 @media(max-width:480px){.amgrid{grid-template-columns:minmax(0,1fr)}}
 .pin.beach{background:#2f8fb3;width:26px;height:26px}
 .pin.beach span{font-size:10px}
-.leaflet-tooltip.tip.main{font-weight:600;color:var(--teal)}
+.pin.big{width:46px;height:46px;border:3px solid #fff;box-shadow:0 0 0 5px rgba(199,154,91,.6),0 8px 18px rgba(0,0,0,.35)}
+.pin.big span{font-size:17px;font-weight:700}
+.pin.big.dual span{font-size:13px}
+.dot{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #7d8988;color:#55605f;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.dot .ic{width:15px;height:15px}
+.dot.beach{border-color:#2f8fb3;color:#2f8fb3}
+.leaflet-tooltip.tip.main{background:var(--teal);color:#fff;font:600 14.5px Poppins,sans-serif;padding:6px 11px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.leaflet-tooltip-right.tip.main::before{border-right-color:var(--teal)}
+.leaflet-tooltip-left.tip.main::before{border-left-color:var(--teal)}
+.leaflet-tooltip-top.tip.main::before{border-top-color:var(--teal)}
+.leaflet-tooltip.tip.ref{font:500 12px Poppins,sans-serif;color:#55605f;padding:2px 7px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
 @media(min-width:900px) and (min-height:560px){
   html{scroll-snap-type:y proximity}
   .slide{min-height:calc(100svh - var(--navh));display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
@@ -430,6 +440,7 @@ footer p{margin:0 0 7px;max-width:110ch}
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16v-4l2-5h10l2 5v4M3 16h18v3H3zM7 19v1M17 19v1"/></symbol>
   <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M3 11h3v4h12v-4h3v6H3zM5 17v2M19 17v2"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0v5l-8 5v2l8-2.5v5l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5v-5z"/></symbol>
   <symbol id="i-level" viewBox="0 0 24 24"><path d="M5 21V4h14v17M9 8h2M13 8h2M9 12h2M13 12h2M9 16h2M13 16h2M3 21h18"/></symbol>
   <symbol id="i-area" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h3M4 14h3M9 4v3M14 4v3"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></symbol>
@@ -1190,23 +1201,23 @@ document.getElementById('wa').href='https://wa.me/18295126019?text='+encodeURICo
   const map=L.map(el,{scrollWheelZoom:false});
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
   const pin=(p,cls,size)=>L.divIcon({className:'',html:`<div class="pin ${cls||''}"><span>${p.t}</span></div>`,iconSize:[size,size],iconAnchor:[size/2,size],popupAnchor:[0,-size+4]});
-  const off=d=>d==='left'?[-14,-18]:[14,-18];
+  const off=d=>d==='left'?[-20,-26]:[20,-26];
   const pts=[];const solo=L.layerGroup(),pair=L.layerGroup(),apart=L.layerGroup();
   P.forEach(p=>{
-    const m=L.marker(p.ll,{icon:pin(p,'',34)});
-    m.bindTooltip(p.n,{permanent:true,direction:p.dir,offset:off(p.dir),className:'tip'});
+    const m=L.marker(p.ll,{icon:pin(p,'big',46),zIndexOffset:1000});
+    m.bindTooltip(p.n,{permanent:true,direction:p.dir,offset:off(p.dir),className:'tip main'});
     m.bindPopup(`<b>${p.n}</b><br>${p.d}<br><a href="${p.u}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
     (p.near?apart:solo).addLayer(m);pts.push(p.ll);
   });
   const N=P.filter(p=>p.near);
   const mid=[(N[0].ll[0]+N[1].ll[0])/2,(N[0].ll[1]+N[1].ll[1])/2];
-  const cm=L.marker(mid,{icon:pin({t:'3·4'},'dual',40)});
-  cm.bindTooltip('Naviva y Oasis Lake II',{permanent:true,direction:'right',offset:[16,-20],className:'tip'});
+  const cm=L.marker(mid,{icon:pin({t:'3·4'},'big dual',50),zIndexOffset:1000});
+  cm.bindTooltip('Naviva y Oasis Lake II',{permanent:true,direction:'right',offset:[22,-28],className:'tip main'});
   cm.bindPopup(N.map(p=>`<b>${p.n}</b><br>${p.d}<br><a href="${p.u}" target="_blank" rel="noopener">Abrir en Google Maps</a>`).join('<br><br>')+'<br><br><small>Acerque el mapa para verlos por separado.</small>');
   pair.addLayer(cm);
   R.forEach(p=>{
-    const m=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ref"><span>${p.t}</span></div>`,iconSize:[26,26],iconAnchor:[13,26],popupAnchor:[0,-24]})});
-    m.bindTooltip(p.n,{permanent:true,direction:'right',offset:[10,-14],className:'tip'});
+    const m=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="dot"><svg class="ic"><use href="#i-plane"/></svg></div>`,iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-12]})});
+    m.bindTooltip(p.n,{permanent:true,direction:'right',offset:[12,0],className:'tip ref'});
     m.bindPopup(`<b>${p.n}</b><br><a href="${p.u}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
     solo.addLayer(m);pts.push(p.ll);
   });
@@ -1218,19 +1229,20 @@ document.getElementById('wa').href='https://wa.me/18295126019?text='+encodeURICo
   const LOC={
     eden:{b:['Playa de Bávaro · 5 min caminando',[18.6923188,-68.4234464],'right'],dt:['Downtown · 7 min','left'],ap:'Aeropuerto · 25 min',pd:'left'},
     sun:{b:['Pearl Beach Club · 3 min',[18.6434571,-68.3475734],'right'],dt:['Downtown · 10 min','left'],ap:'Aeropuerto · 10 min',pd:'right'},
-    naviva:{b:['Playa Cabeza de Toro · 10 min',[18.6503533,-68.3601714],'right'],dt:['Downtown','left'],ap:'Aeropuerto · 14 min',pd:'right'},
-    oasis:{b:['Playa Cabeza de Toro · 10 min',[18.6503533,-68.3601714],'right'],dt:['Downtown · 1 min','left'],ap:'Aeropuerto · 12 min',pd:'right'}
+    naviva:{b:['Playa Cabeza de Toro · 10 min',[18.6503533,-68.3601714],'right'],dt:['Downtown','left'],ap:'Aeropuerto · 14 min',pd:'top'},
+    oasis:{b:['Playa Cabeza de Toro · 10 min',[18.6503533,-68.3601714],'right'],dt:['Downtown · 1 min','left'],ap:'Aeropuerto · 12 min',pd:'top'}
   };
   document.querySelectorAll('[data-omap]').forEach(box=>{
     const p=P.find(x=>x.k===box.dataset.omap),o=LOC[box.dataset.omap];if(!p||!o)return;
     const mm=L.map(box,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(mm);
     const small=box.clientWidth<520;
-    const mk=(ll,cls,txt,size,tip,dir)=>{if(small&&cls)tip=tip.split(' · ')[0];const m=L.marker(ll,{icon:L.divIcon({className:'',html:`<div class="pin ${cls}"><span>${txt}</span></div>`,iconSize:[size,size],iconAnchor:[size/2,size],popupAnchor:[0,-size+4]})}).addTo(mm);m.bindTooltip(tip,{permanent:true,direction:dir,offset:dir==='left'?[-size/2+2,-size/2]:[size/2-2,-size/2],className:'tip'+(cls?'':' main')});return m};
-    mk(p.ll,'',p.t,34,p.n,o.pd).bindPopup(`<b>${p.n}</b><br>${p.d}<br><a href="${p.u}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
-    mk(o.b[1],'beach','P',26,o.b[0],o.b[2]);
-    mk(DT,'ref','D',26,o.dt[0],o.dt[1]);
-    mk(AP,'ref','PUJ',26,o.ap,'right');
+    const mkP=(ll,txt,tip,dir)=>{const m=L.marker(ll,{zIndexOffset:1000,icon:L.divIcon({className:'',html:`<div class="pin big"><span>${txt}</span></div>`,iconSize:[46,46],iconAnchor:[23,46],popupAnchor:[0,-42]})}).addTo(mm);m.bindTooltip(tip,{permanent:true,direction:dir,offset:dir==='left'?[-20,-26]:dir==='top'?[0,-46]:[20,-26],className:'tip main'});return m};
+    const mkR=(ll,cls,icon,tip,dir)=>{if(small)tip=tip.split(' · ')[0];const m=L.marker(ll,{icon:L.divIcon({className:'',html:`<div class="dot ${cls}"><svg class="ic"><use href="#${icon}"/></svg></div>`,iconSize:[28,28],iconAnchor:[14,14]})}).addTo(mm);m.bindTooltip(tip,{permanent:true,direction:dir,offset:dir==='left'?[-12,0]:[12,0],className:'tip ref'});return m};
+    mkR(o.b[1],'beach','i-wave',o.b[0],o.b[2]);
+    mkR(DT,'','i-level',o.dt[0],o.dt[1]);
+    mkR(AP,'','i-plane',o.ap,'right');
+    mkP(p.ll,p.t,p.n,o.pd).bindPopup(`<b>${p.n}</b><br>${p.d}<br><a href="${p.u}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
     mm.fitBounds([p.ll,o.b[1],DT,AP],{padding:[48,48]});
   });
   sync();
