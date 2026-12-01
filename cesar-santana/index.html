@@ -279,6 +279,36 @@ figure{margin:0}
 .cmp td.x{background:var(--sand2);color:var(--soft)}
 .cmp a{display:inline-flex;align-items:center;gap:6px;font-weight:500}
 .omap{height:clamp(240px,26vw,340px);background:var(--sand);z-index:1}
+/* payment plan: unit picker, summary, 4 payment steps, collapsed live tools */
+.plan{display:grid;gap:18px;margin-top:22px}
+.pick{margin:0;padding:0;border:0;min-width:0}
+.pick legend{font-weight:600;margin-bottom:10px;padding:0}
+.pick .seg{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+@media(min-width:960px){.pick .seg{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+.sum{display:grid;gap:12px}
+@media(min-width:760px){.sum{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.facts2{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(min-width:760px){.facts2{grid-template-columns:minmax(0,1fr)}}
+.facts2 div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;justify-content:center}
+.facts2 span{font:600 10.5px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.facts2 b{font:600 clamp(19px,2vw,23px)/1.2 Poppins,sans-serif;margin-top:7px;color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+@media(min-width:960px){.steps{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.st{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px}
+.st.res{--c:var(--gold)}.st.ini{--c:var(--teal)}.st.cuo{--c:var(--cuo)}.st.end{--c:var(--ink)}
+.st .k{font-size:13px;font-weight:600;color:var(--soft);margin-bottom:4px}
+.st b{font:600 clamp(18px,1.9vw,22px)/1.2 Poppins,sans-serif;color:var(--ink)}
+.st .w{font-size:14px;color:var(--ink)}
+.st .p{font-size:13px;color:var(--soft)}
+.plan .note{margin:0}
+.tools2{display:grid;gap:12px}
+.tools2 .live,.tools2 .detail{margin:0}
+.live.changed{border-color:var(--gold)}
+.fgroups{display:grid;gap:18px;padding:4px 18px 8px}
+@media(min-width:960px){.fgroups{grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,1fr)}}
+.fg h5{margin:0 0 10px;font:600 10.5px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.fg .fields{padding:0}
+.fg.one .fields{grid-template-columns:minmax(0,1fr)}
 #map{height:clamp(360px,50vw,520px);border-radius:12px;margin-top:24px;background:var(--sand);z-index:1}
 .pin{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--teal);border:2.5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3)}
 .pin span{transform:rotate(45deg);color:#fff;font:600 13px Poppins,sans-serif}
@@ -303,7 +333,6 @@ footer p{margin:0 0 7px;max-width:110ch}
 @media print{.top,.live,.detail,.galnav{display:none}}
 /* additions: editable delivery, single-unit plans, suite picker, paired map pin */
 [hidden]{display:none!important}
-.fields label.full{grid-column:1/-1}
 .seg.suites{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .seg.suites label{min-height:0}
 .pin.dual{width:40px;height:40px}
@@ -916,28 +945,37 @@ function Calc(root,id){
   let s=D();
   const keyStd=u=>u.key?idx(u.key[0],u.key[1]):(cfg.key?idx(cfg.key[0],cfg.key[1]):null);
   root.innerHTML=`
-  <div class="tool">
-    <div>
-      <fieldset><legend>${cfg.legend}</legend><div class="seg" data-units></div></fieldset>
-      <p class="deliv" data-deliv></p>
+  <div class="plan">
+    <fieldset class="pick"><legend>${cfg.legend||'Elija el apartamento'}</legend><div class="seg" data-units></div></fieldset>
+    <div class="sum">
       <div class="result" aria-live="polite"><small>Cuota mensual durante la construcción</small><div class="big num" data-big></div><small data-sub></small></div>
-      <ul class="rows" data-rows></ul>
-      <div class="warn" data-warn hidden></div>
-      <p class="note">El monto contra entrega se puede cubrir con financiamiento bancario. Yo lo acompaño en ese proceso y en todo el de compra.</p>
+      <div class="facts2">
+        <div><span>Precio</span><b class="num" data-price></b></div>
+        <div><span>Entrega</span><b data-deliv></b></div>
+      </div>
     </div>
-    <div>
-      <details class="live" open>
-        <summary><span>Ajustar en vivo</span><small>Todo se recalcula al instante</small></summary>
-        <div class="fields">
-          <label data-f="key" class="full">Mes de entrega<select data-k="key"></select></label>
-          <label data-f="resDate">Fecha de reserva<input type="date" data-k="resDate"></label>
-          <label data-f="resAmt">Monto de reserva<span class="inp usd"><input inputmode="numeric" autocomplete="off" data-k="resAmt"></span></label>
-          <label data-f="iniMonth">Mes del inicial<select data-k="iniMonth"></select></label>
-          <label data-f="iniPct">Inicial total (con reserva)<span class="inp pct"><input inputmode="decimal" autocomplete="off" data-k="iniPct"></span></label>
-          <label data-f="firstMonth">Primera cuota<select data-k="firstMonth"></select></label>
-          <label data-f="cuotaFija">Cuota mensual<span class="inp usd"><input inputmode="numeric" autocomplete="off" data-k="cuotaFija"></span></label>
-          <label data-f="endPct">Contra entrega<span class="inp pct"><input inputmode="decimal" autocomplete="off" data-k="endPct"></span></label>
-          <label data-f="price">Precio<span class="inp usd"><input inputmode="numeric" autocomplete="off" data-k="price"></span></label>
+    <ol class="steps" data-rows></ol>
+    <div class="warn" data-warn hidden></div>
+    <p class="note">El monto contra entrega se puede cubrir con financiamiento bancario. Yo lo acompaño en ese proceso y en todo el de compra.</p>
+    <div class="tools2">
+      <details class="live">
+        <summary><span>Ajustar en vivo</span><small data-livetxt>Fechas, montos y precio</small></summary>
+        <div class="fgroups">
+          <div class="fg"><h5>Fechas</h5><div class="fields">
+            <label data-f="key">Mes de entrega<select data-k="key"></select></label>
+            <label data-f="resDate">Fecha de reserva<input type="date" data-k="resDate"></label>
+            <label data-f="iniMonth">Mes del inicial<select data-k="iniMonth"></select></label>
+            <label data-f="firstMonth">Primera cuota<select data-k="firstMonth"></select></label>
+          </div></div>
+          <div class="fg"><h5>Montos</h5><div class="fields">
+            <label data-f="resAmt">Monto de reserva<span class="inp usd"><input inputmode="numeric" autocomplete="off" data-k="resAmt"></span></label>
+            <label data-f="iniPct">Inicial total (con reserva)<span class="inp pct"><input inputmode="decimal" autocomplete="off" data-k="iniPct"></span></label>
+            <label data-f="cuotaFija">Cuota mensual<span class="inp usd"><input inputmode="numeric" autocomplete="off" data-k="cuotaFija"></span></label>
+            <label data-f="endPct">Contra entrega<span class="inp pct"><input inputmode="decimal" autocomplete="off" data-k="endPct"></span></label>
+          </div></div>
+          <div class="fg one"><h5>Precio</h5><div class="fields">
+            <label data-f="price">Precio de la unidad<span class="inp usd"><input inputmode="numeric" autocomplete="off" data-k="price"></span></label>
+          </div></div>
         </div>
         <div class="live-f"><button type="button" class="btn2" data-reset>Volver al plan estándar</button><small data-std></small></div>
       </details>
@@ -1004,8 +1042,9 @@ function Calc(root,id){
     const n=m.months.length;
     const hasRes=s.resAmt>0;
     const big=$('[data-big]'),sub=$('[data-sub]');
-    $('[data-deliv]').innerHTML=m.noKey?'Entrega: <b>a confirmar</b> · elija el mes en «Ajustar en vivo»':`Entrega: <b>${ml(m.key)}</b>`;
-    if(m.noKey){big.innerHTML='USD — <em>al mes</em>';sub.textContent=`El ${pctTxt(m.conTarget/m.P)} de construcción, ${usd(m.conTarget)}, se reparte en cuotas hasta la entrega`}
+    $('[data-deliv]').textContent=m.noKey?'A confirmar':ml(m.key);
+    $('[data-price]').textContent=usd(m.P);
+    if(m.noKey){big.innerHTML='USD — <em>al mes</em>';sub.textContent='Elija el mes de entrega en «Ajustar en vivo» para calcular las cuotas'}
     else if(!n){big.textContent='Sin cuotas';sub.textContent=m.conTarget>0?'No hay meses de construcción en este escenario':'Este plan no tiene cuotas durante la construcción'}
     else{
       const allEq=m.cuotas.every(c=>c===m.cuotas[0]);
@@ -1013,12 +1052,12 @@ function Calc(root,id){
       if(allEq){big.innerHTML=usd(m.cuotas[0])+' <em>al mes</em>';sub.textContent=n===1?`1 cuota, en ${ml(m.months[0])}`:`${n} cuotas, de ${ml(m.months[0])} a ${ml(m.months[n-1])}`}
       else{big.innerHTML=(m.k>0?usd(m.auto):'Variable')+(m.k>0?' <em>al mes</em>':'');sub.textContent=`${n} cuotas de ${ml(m.months[0])} a ${ml(m.months[n-1])} · ${nl} ajustada${nl===1?'':'s'} a mano`}
     }
-    const rows=[];
-    if(hasRes)rows.push(['background:var(--gold)','Reserva',dayTxt(m.rd),usd(s.resAmt),'']);
-    rows.push(['background:var(--teal)',hasRes?'Completivo del inicial':'Inicial a la firma',ml(m.ini),usd(m.comp),hasRes?`inicial ${usd(m.iniTotal)} · ${pctTxt(m.iniTotal/m.P)}`:pctTxt(m.iniTotal/m.P)]);
-    rows.push(['background:var(--cuo)','Cuotas de construcción',m.noKey?'en cuotas hasta la entrega':(n?range(m.months[0],m.months[n-1]):'sin cuotas'),usd(m.sumC),pctTxt(m.sumC/m.P)]);
-    rows.push(['background:#fff;box-shadow:inset 0 0 0 3px var(--teal)','Contra entrega',m.noKey?'a la entrega':ml(m.key),usd(m.end),pctTxt(m.end/m.P)]);
-    $('[data-rows]').innerHTML=rows.map(([c,t,w,a,pc])=>`<li><i style="${c}"></i><b>${t}</b><span class="amt num">${a}</span><span class="when">${w}</span><span class="pct">${pc}</span></li>`).join('')+`<li class="tot"><span></span><b>Precio total</b><span class="amt num">${usd(m.P)}</span></li>`;
+    const st=[];
+    if(hasRes)st.push(['res','Reserva',usd(s.resAmt),dayTxt(m.rd),'']);
+    st.push(['ini',hasRes?'Completivo del inicial':'Inicial a la firma',usd(m.comp),ml(m.ini),hasRes?`Inicial total ${usd(m.iniTotal)} · ${pctTxt(m.iniTotal/m.P)}`:pctTxt(m.iniTotal/m.P)]);
+    st.push(['cuo','Cuotas de construcción',usd(m.sumC),m.noKey?'Hasta la entrega':(n?range(m.months[0],m.months[n-1]):'Sin cuotas'),(n?`${n} cuota${n===1?'':'s'} · `:'')+pctTxt(m.sumC/m.P)]);
+    st.push(['end','Contra entrega',usd(m.end),m.noKey?'A la entrega':ml(m.key),pctTxt(m.end/m.P)]);
+    $('[data-rows]').innerHTML=st.map(([c,t,a,w,p],i)=>`<li class="st ${c}"><span class="k">${i+1} · ${t}</span><b class="num">${a}</b><span class="w">${w.charAt(0).toUpperCase()+w.slice(1)}</span>${p?`<span class="p">${p}</span>`:''}</li>`).join('');
     const w=$('[data-warn]');w.hidden=!m.warn.length;w.innerHTML=m.warn.map(t=>`<p>${t}</p>`).join('');
     // detail table
     const det=$('[data-detail]');det.hidden=m.noKey;
@@ -1067,6 +1106,8 @@ function Calc(root,id){
     let any=Object.keys(s.locks).length>0;
     for(const k in mod){root.querySelector(`[data-f="${k}"]`).classList.toggle('mod',mod[k]);if(mod[k])any=true}
     $('[data-reset]').classList.toggle('hot',any);
+    $('[data-livetxt]').textContent=any?'Con cambios respecto al plan estándar':'Fechas, montos y precio';
+    root.querySelector('.live').classList.toggle('changed',any);
     if(cfg.onUnit)cfg.onUnit(m.u);
   }
 

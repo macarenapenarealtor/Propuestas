@@ -278,6 +278,37 @@ figure{margin:0}
 .cmp td.x{background:var(--sand2);color:var(--soft)}
 .cmp a{display:inline-flex;align-items:center;gap:6px;font-weight:500}
 .omap{height:clamp(240px,26vw,340px);background:var(--sand);z-index:1}
+[hidden]{display:none!important}
+/* payment plan: unit picker, summary, 4 payment steps, collapsed live tools */
+.plan{display:grid;gap:18px;margin-top:22px}
+.pick{margin:0;padding:0;border:0;min-width:0}
+.pick legend{font-weight:600;margin-bottom:10px;padding:0}
+.pick .seg{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+@media(min-width:960px){.pick .seg{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+.sum{display:grid;gap:12px}
+@media(min-width:760px){.sum{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.facts2{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(min-width:760px){.facts2{grid-template-columns:minmax(0,1fr)}}
+.facts2 div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;justify-content:center}
+.facts2 span{font:600 10.5px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.facts2 b{font:600 clamp(19px,2vw,23px)/1.2 Poppins,sans-serif;margin-top:7px;color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+@media(min-width:960px){.steps{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.st{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px}
+.st.res{--c:var(--gold)}.st.ini{--c:var(--teal)}.st.cuo{--c:var(--cuo)}.st.end{--c:var(--ink)}
+.st .k{font-size:13px;font-weight:600;color:var(--soft);margin-bottom:4px}
+.st b{font:600 clamp(18px,1.9vw,22px)/1.2 Poppins,sans-serif;color:var(--ink)}
+.st .w{font-size:14px;color:var(--ink)}
+.st .p{font-size:13px;color:var(--soft)}
+.plan .note{margin:0}
+.tools2{display:grid;gap:12px}
+.tools2 .live,.tools2 .detail{margin:0}
+.live.changed{border-color:var(--gold)}
+.fgroups{display:grid;gap:18px;padding:4px 18px 8px}
+@media(min-width:960px){.fgroups{grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,1fr)}}
+.fg h5{margin:0 0 10px;font:600 10.5px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.fg .fields{padding:0}
+.fg.one .fields{grid-template-columns:minmax(0,1fr)}
 #map{height:clamp(360px,50vw,520px);border-radius:12px;margin-top:24px;background:var(--sand);z-index:1}
 .pin{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--teal);border:2.5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3)}
 .pin span{transform:rotate(45deg);color:#fff;font:600 13px Poppins,sans-serif}
@@ -863,34 +894,45 @@ const CFG={
 
 function Calc(root,id){
   const cfg=CFG[id];
-  const D=u=>({u:u||cfg.units[0].id,price:null,resDate:todayISO(),resAmt:cfg.res,iniMonth:null,iniPct:cfg.pIni,firstMonth:null,cuotaFija:null,endPct:cfg.pEnd,locks:{}});
+  const D=u=>({u:u||cfg.units[0].id,price:null,key:null,resDate:todayISO(),resAmt:cfg.res,iniMonth:null,iniPct:cfg.pIni,firstMonth:null,cuotaFija:null,endPct:cfg.pEnd,locks:{}});
   let s=D();
+  const keyStd=u=>u.key?idx(u.key[0],u.key[1]):(cfg.key?idx(cfg.key[0],cfg.key[1]):null);
   root.innerHTML=`
-  <div class="tool">
-    <div>
-      <fieldset><legend>Elija el apartamento</legend><div class="seg" data-units></div></fieldset>
-      <p class="deliv">Entrega: <b>${cfg.keyTxt}</b></p>
+  <div class="plan">
+    <fieldset class="pick"><legend>${cfg.legend||'Elija el apartamento'}</legend><div class="seg" data-units></div></fieldset>
+    <div class="sum">
       <div class="result" aria-live="polite"><small>Cuota mensual durante la construcción</small><div class="big num" data-big></div><small data-sub></small></div>
-      <ul class="rows" data-rows></ul>
-      <div class="warn" data-warn hidden></div>
-      <p class="note">El monto contra entrega se puede cubrir con financiamiento bancario. Yo lo acompaño en ese proceso y en todo el de compra.</p>
+      <div class="facts2">
+        <div><span>Precio</span><b class="num" data-price></b></div>
+        <div><span>Entrega</span><b data-deliv></b></div>
+      </div>
     </div>
-    <div>
-      <details class="live" open>
-        <summary><span>Ajustar en vivo</span><small>Todo se recalcula al instante</small></summary>
-        <div class="fields">
-          <label data-f="resDate">Fecha de reserva<input type="date" data-k="resDate"></label>
-          <label data-f="resAmt">Monto de reserva<span class="inp usd"><input inputmode="numeric" autocomplete="off" data-k="resAmt"></span></label>
-          <label data-f="iniMonth">Mes del inicial<select data-k="iniMonth"></select></label>
-          <label data-f="iniPct">Inicial total (con reserva)<span class="inp pct"><input inputmode="decimal" autocomplete="off" data-k="iniPct"></span></label>
-          <label data-f="firstMonth">Primera cuota<select data-k="firstMonth"></select></label>
-          <label data-f="cuotaFija">Cuota mensual<span class="inp usd"><input inputmode="numeric" autocomplete="off" data-k="cuotaFija"></span></label>
-          <label data-f="endPct">Contra entrega<span class="inp pct"><input inputmode="decimal" autocomplete="off" data-k="endPct"></span></label>
-          <label data-f="price">Precio<span class="inp usd"><input inputmode="numeric" autocomplete="off" data-k="price"></span></label>
+    <ol class="steps" data-rows></ol>
+    <div class="warn" data-warn hidden></div>
+    <p class="note">El monto contra entrega se puede cubrir con financiamiento bancario. Yo lo acompaño en ese proceso y en todo el de compra.</p>
+    <div class="tools2">
+      <details class="live">
+        <summary><span>Ajustar en vivo</span><small data-livetxt>Fechas, montos y precio</small></summary>
+        <div class="fgroups">
+          <div class="fg"><h5>Fechas</h5><div class="fields">
+            <label data-f="key">Mes de entrega<select data-k="key"></select></label>
+            <label data-f="resDate">Fecha de reserva<input type="date" data-k="resDate"></label>
+            <label data-f="iniMonth">Mes del inicial<select data-k="iniMonth"></select></label>
+            <label data-f="firstMonth">Primera cuota<select data-k="firstMonth"></select></label>
+          </div></div>
+          <div class="fg"><h5>Montos</h5><div class="fields">
+            <label data-f="resAmt">Monto de reserva<span class="inp usd"><input inputmode="numeric" autocomplete="off" data-k="resAmt"></span></label>
+            <label data-f="iniPct">Inicial total (con reserva)<span class="inp pct"><input inputmode="decimal" autocomplete="off" data-k="iniPct"></span></label>
+            <label data-f="cuotaFija">Cuota mensual<span class="inp usd"><input inputmode="numeric" autocomplete="off" data-k="cuotaFija"></span></label>
+            <label data-f="endPct">Contra entrega<span class="inp pct"><input inputmode="decimal" autocomplete="off" data-k="endPct"></span></label>
+          </div></div>
+          <div class="fg one"><h5>Precio</h5><div class="fields">
+            <label data-f="price">Precio de la unidad<span class="inp usd"><input inputmode="numeric" autocomplete="off" data-k="price"></span></label>
+          </div></div>
         </div>
         <div class="live-f"><button type="button" class="btn2" data-reset>Volver al plan estándar</button><small data-std></small></div>
       </details>
-      <details class="detail">
+      <details class="detail" data-detail>
         <summary>Ver y ajustar pago por pago</summary>
         <p class="hint" data-hint></p>
         <div class="tablewrap"><table class="dt" data-dt></table></div>
@@ -901,21 +943,23 @@ function Calc(root,id){
   const $=sel=>root.querySelector(sel);
   const F=k=>root.querySelector(`[data-k="${k}"]`);
   const unitsEl=$('[data-units]');
-  unitsEl.innerHTML=cfg.units.map(x=>`<input type="radio" name="u-${id}" id="u-${id}-${x.id}" value="${x.id}"${s.u===x.id?' checked':''}><label for="u-${id}-${x.id}"><b>${x.name}</b><span>${x.sub}</span><span class="num">USD ${fmt(x.price)}</span></label>`).join('');
-  $('[data-std]').textContent=`Reserva hoy, USD ${fmt(cfg.res)}; inicial del ${Math.round(cfg.pIni*100)}% el mes siguiente.`;
+  unitsEl.innerHTML=cfg.units.map(x=>`<input type="radio" name="u-${id}" id="u-${id}-${x.id}" value="${x.id}"${s.u===x.id?' checked':''}><label for="u-${id}-${x.id}"><b>${x.name}</b><span>${x.sub}</span><span class="num">${x.pre||''}USD ${fmt(x.price)}</span></label>`).join('');
+  const p0=Math.round(cfg.pIni*100);
+  $('[data-std]').textContent=cfg.res?`Reserva hoy, USD ${fmt(cfg.res)}; inicial del ${p0}% a los 30 días.`:`Inicial del ${p0}% a los 30 días.`;
 
   function model(){
     const u=cfg.units.find(x=>x.id===s.u);
     const P=s.price!=null&&s.price>0?s.price:u.price;
     const rd=parseISO(s.resDate)||parseISO(todayISO());
     const r=idx(rd.getFullYear(),rd.getMonth());
-    const key=idx(cfg.key[0],cfg.key[1]);
+    const kStd=keyStd(u);
+    const key=s.key!=null?s.key:kStd;
+    const noKey=key==null;
     const d30=new Date(rd);d30.setDate(d30.getDate()+30);
     const iniAuto=idx(d30.getFullYear(),d30.getMonth());
     let ini=s.iniMonth!=null?s.iniMonth:iniAuto;if(ini<r)ini=r;
     const first=Math.max(s.firstMonth!=null?s.firstMonth:ini+1,r);
-    const last=key-1;
-    const months=[];for(let i=first;i<=last;i++)months.push(i);
+    const last=noKey?first-1:key-1;
     const warn=[];
     let iniTotal=Math.round(P*s.iniPct);
     if(s.resAmt>iniTotal){warn.push('La reserva supera el inicial: se toma el inicial igual a la reserva.');iniTotal=s.resAmt}
@@ -923,91 +967,106 @@ function Calc(root,id){
     let conPct=1-iniTotal/P-s.endPct;
     if(conPct<-1e-9){warn.push('El inicial y el contra entrega suman más del 100%: no quedan cuotas por pagar.');conPct=0}
     const conTarget=Math.max(0,Math.round(P*conPct));
+    const months=[];if(conTarget>0||s.cuotaFija!=null||Object.keys(s.locks).length)for(let i=first;i<=last;i++)months.push(i);
     const locks={};let L=0,k=0;
     months.forEach(i=>{if(s.locks[i]!=null){locks[i]=s.locks[i];L+=s.locks[i]}else k++});
     let auto=0;
     if(s.cuotaFija!=null)auto=s.cuotaFija;
     else if(k>0)auto=Math.max(0,Math.round((conTarget-L)/k));
     const cuotas=months.map(i=>locks[i]!=null?locks[i]:auto);
-    const sumC=cuotas.reduce((a,b)=>a+b,0);
+    const sumC=noKey?conTarget:cuotas.reduce((a,b)=>a+b,0);
     const end=P-iniTotal-sumC;
-    if(!months.length&&conTarget>0)warn.push('No quedan meses para cuotas antes de la entrega: ese monto pasa al contra entrega.');
-    if(ini>=key)warn.push('El inicial queda en el mes de entrega o después.');
-    if(r>=key)warn.push('La fecha de reserva es posterior a la entrega estimada.');
-    if(end<0)warn.push('Los pagos antes de la entrega superan el precio. Reduzca alguna cuota.');
-    if(s.cuotaFija!=null&&months.length&&Math.abs((sumC+iniTotal)-(P-Math.round(P*s.endPct)))>1){
-      const diff=(P-Math.round(P*s.endPct))-(sumC+iniTotal);
-      if(diff>0)warn.push(`Con esa cuota, ${usd(diff)} pasan al contra entrega.`);
+    if(!noKey){
+      if(!months.length&&conTarget>0)warn.push('No quedan meses para cuotas antes de la entrega: ese monto pasa al contra entrega.');
+      if(ini>=key)warn.push('El inicial queda en el mes de entrega o después.');
+      if(r>=key)warn.push('La fecha de reserva es posterior a la entrega.');
+      if(end<0)warn.push('Los pagos antes de la entrega superan el precio. Reduzca alguna cuota.');
+      if(s.cuotaFija!=null&&months.length&&Math.abs((sumC+iniTotal)-(P-Math.round(P*s.endPct)))>1){
+        const diff=(P-Math.round(P*s.endPct))-(sumC+iniTotal);
+        if(diff>0)warn.push(`Con esa cuota, ${usd(diff)} pasan al contra entrega.`);
+      }
     }
-    return{u,P,rd,r,key,ini,first,last,months,cuotas,locks,iniTotal,comp,conTarget,sumC,end,auto,k,warn};
+    return{u,P,rd,r,key,kStd,noKey,ini,first,last,months,cuotas,locks,iniTotal,comp,conTarget,sumC,end,auto,k,warn};
   }
 
   let dtKey='';
   function render(){
     const m=model();
     const n=m.months.length;
+    const hasRes=s.resAmt>0;
     const big=$('[data-big]'),sub=$('[data-sub]');
-    if(!n){big.textContent='Sin cuotas';sub.textContent='No hay meses de construcción en este escenario'}
+    $('[data-deliv]').textContent=m.noKey?'A confirmar':ml(m.key);
+    $('[data-price]').textContent=usd(m.P);
+    if(m.noKey){big.innerHTML='USD — <em>al mes</em>';sub.textContent='Elija el mes de entrega en «Ajustar en vivo» para calcular las cuotas'}
+    else if(!n){big.textContent='Sin cuotas';sub.textContent=m.conTarget>0?'No hay meses de construcción en este escenario':'Este plan no tiene cuotas durante la construcción'}
     else{
       const allEq=m.cuotas.every(c=>c===m.cuotas[0]);
       const nl=Object.keys(m.locks).length;
       if(allEq){big.innerHTML=usd(m.cuotas[0])+' <em>al mes</em>';sub.textContent=n===1?`1 cuota, en ${ml(m.months[0])}`:`${n} cuotas, de ${ml(m.months[0])} a ${ml(m.months[n-1])}`}
       else{big.innerHTML=(m.k>0?usd(m.auto):'Variable')+(m.k>0?' <em>al mes</em>':'');sub.textContent=`${n} cuotas de ${ml(m.months[0])} a ${ml(m.months[n-1])} · ${nl} ajustada${nl===1?'':'s'} a mano`}
     }
-    const rows=[
-      ['background:var(--gold)','Reserva',dayTxt(m.rd),usd(s.resAmt),''],
-      ['background:var(--teal)','Completivo del inicial',ml(m.ini),usd(m.comp),`inicial ${usd(m.iniTotal)} · ${pctTxt(m.iniTotal/m.P)}`],
-      ['background:var(--cuo)','Cuotas de construcción',n?range(m.months[0],m.months[n-1]):'sin cuotas',usd(m.sumC),pctTxt(m.sumC/m.P)],
-      ['background:#fff;box-shadow:inset 0 0 0 3px var(--teal)','Contra entrega',ml(m.key),usd(m.end),pctTxt(m.end/m.P)]
-    ];
-    $('[data-rows]').innerHTML=rows.map(([c,t,w,a,pc])=>`<li><i style="${c}"></i><b>${t}</b><span class="amt num">${a}</span><span class="when">${w}</span><span class="pct">${pc}</span></li>`).join('')+`<li class="tot"><span></span><b>Precio total</b><span class="amt num">${usd(m.P)}</span></li>`;
+    const st=[];
+    if(hasRes)st.push(['res','Reserva',usd(s.resAmt),dayTxt(m.rd),'']);
+    st.push(['ini',hasRes?'Completivo del inicial':'Inicial a la firma',usd(m.comp),ml(m.ini),hasRes?`Inicial total ${usd(m.iniTotal)} · ${pctTxt(m.iniTotal/m.P)}`:pctTxt(m.iniTotal/m.P)]);
+    st.push(['cuo','Cuotas de construcción',usd(m.sumC),m.noKey?'Hasta la entrega':(n?range(m.months[0],m.months[n-1]):'Sin cuotas'),(n?`${n} cuota${n===1?'':'s'} · `:'')+pctTxt(m.sumC/m.P)]);
+    st.push(['end','Contra entrega',usd(m.end),m.noKey?'A la entrega':ml(m.key),pctTxt(m.end/m.P)]);
+    $('[data-rows]').innerHTML=st.map(([c,t,a,w,p],i)=>`<li class="st ${c}"><span class="k">${i+1} · ${t}</span><b class="num">${a}</b><span class="w">${w.charAt(0).toUpperCase()+w.slice(1)}</span>${p?`<span class="p">${p}</span>`:''}</li>`).join('');
     const w=$('[data-warn]');w.hidden=!m.warn.length;w.innerHTML=m.warn.map(t=>`<p>${t}</p>`).join('');
     // detail table
-    const conPctTxt=pctTxt(m.conTarget/m.P);
-    $('[data-hint]').textContent=`Cambie cualquier cuota y las demás se reparten solas para completar el ${conPctTxt} de construcción. Borre el monto para liberarla.`;
-    const sk=[m.r,m.ini,m.months.join(','),m.key].join('|');
-    const dt=$('[data-dt]');
-    if(sk!==dtKey){
-      dtKey=sk;
-      let h='<thead><tr><th>Mes</th><th>Concepto</th><th>Monto</th></tr></thead><tbody>';
-      h+=`<tr><td>${ms(m.r)}</td><td>Reserva</td><td class="num" data-v="res"></td></tr>`;
-      h+=`<tr><td>${ms(m.ini)}</td><td>Completivo del inicial</td><td><input inputmode="numeric" data-comp aria-label="Completivo del inicial"></td></tr>`;
-      m.months.forEach((i,j)=>{h+=`<tr><td>${ms(i)}</td><td>Cuota ${j+1}</td><td><input inputmode="numeric" data-mi="${i}" aria-label="Cuota de ${ml(i)}"></td></tr>`});
-      h+=`<tr><td>${ms(m.key)}</td><td>Contra entrega</td><td class="num" data-v="end"></td></tr></tbody><tfoot><tr><td colspan="2">Total</td><td class="num" data-v="tot"></td></tr></tfoot>`;
-      dt.innerHTML=h;
+    const det=$('[data-detail]');det.hidden=m.noKey;
+    if(!m.noKey){
+      const conPctTxt=pctTxt(m.conTarget/m.P);
+      $('[data-hint]').textContent=`Cambie cualquier cuota y las demás se reparten solas para completar el ${conPctTxt} de construcción. Borre el monto para liberarla.`;
+      const sk=[m.r,m.ini,m.months.join(','),m.key,hasRes].join('|');
+      const dt=$('[data-dt]');
+      if(sk!==dtKey){
+        dtKey=sk;
+        let h='<thead><tr><th>Mes</th><th>Concepto</th><th>Monto</th></tr></thead><tbody>';
+        if(hasRes)h+=`<tr><td>${ms(m.r)}</td><td>Reserva</td><td class="num" data-v="res"></td></tr>`;
+        h+=`<tr><td>${ms(m.ini)}</td><td>${hasRes?'Completivo del inicial':'Inicial a la firma'}</td><td><input inputmode="numeric" data-comp aria-label="Inicial"></td></tr>`;
+        m.months.forEach((i,j)=>{h+=`<tr><td>${ms(i)}</td><td>Cuota ${j+1}</td><td><input inputmode="numeric" data-mi="${i}" aria-label="Cuota de ${ml(i)}"></td></tr>`});
+        h+=`<tr><td>${ms(m.key)}</td><td>Contra entrega</td><td class="num" data-v="end"></td></tr></tbody><tfoot><tr><td colspan="2">Total</td><td class="num" data-v="tot"></td></tr></tfoot>`;
+        dt.innerHTML=h;
+      }
+      const ae=document.activeElement;
+      const rv=dt.querySelector('[data-v="res"]');if(rv)rv.textContent=usd(s.resAmt);
+      dt.querySelector('[data-v="end"]').textContent=usd(m.end);
+      dt.querySelector('[data-v="tot"]').textContent=usd(m.P);
+      const ci=dt.querySelector('[data-comp]');if(ci!==ae)ci.value=fmt(m.comp);
+      dt.querySelectorAll('[data-mi]').forEach(inp=>{
+        const i=+inp.dataset.mi;const j=m.months.indexOf(i);
+        inp.classList.toggle('lk',m.locks[i]!=null);
+        if(inp!==ae&&j>=0)inp.value=fmt(m.cuotas[j]);
+      });
     }
-    const ae=document.activeElement;
-    dt.querySelector('[data-v="res"]').textContent=usd(s.resAmt);
-    dt.querySelector('[data-v="end"]').textContent=usd(m.end);
-    dt.querySelector('[data-v="tot"]').textContent=usd(m.P);
-    const ci=dt.querySelector('[data-comp]');if(ci!==ae)ci.value=fmt(m.comp);
-    dt.querySelectorAll('[data-mi]').forEach(inp=>{
-      const i=+inp.dataset.mi;const j=m.months.indexOf(i);
-      inp.classList.toggle('lk',m.locks[i]!=null);
-      if(inp!==ae&&j>=0)inp.value=fmt(m.cuotas[j]);
-    });
     $('[data-unlock]').hidden=!Object.keys(s.locks).length;
     // fields
+    const ae=document.activeElement;
     const setV=(k,v)=>{const el=F(k);if(el!==ae)el.value=v};
     setV('resDate',s.resDate);
     setV('resAmt',fmt(s.resAmt));
     setV('iniPct',String(r2(m.iniTotal/m.P*100)));
     setV('endPct',String(r2(s.endPct*100)));
     setV('price',fmt(m.P));
-    const cf=F('cuotaFija');cf.placeholder=n?'Auto: '+fmt(m.k?m.auto:0):'Sin cuotas';if(cf!==ae)cf.value=s.cuotaFija!=null?fmt(s.cuotaFija):'';
+    const lastM=m.noKey?m.r+48:Math.max(m.r,m.key-1);
+    const cf=F('cuotaFija');cf.placeholder=m.noKey?'Elija la entrega':(n?'Auto: '+fmt(m.k?m.auto:0):'Sin cuotas');if(cf!==ae)cf.value=s.cuotaFija!=null?fmt(s.cuotaFija):'';
     const opts=(a,b,sel,autoLbl)=>{let o=autoLbl?`<option value="auto">${autoLbl}</option>`:'';for(let i=a;i<=b;i++)o+=`<option value="${i}"${i===sel?' selected':''}>${ms(i)}</option>`;return o};
-    const im=F('iniMonth');const imH=opts(m.r,Math.max(m.r,m.key-1),m.ini);if(im.dataset.h!==imH){im.innerHTML=imH;im.dataset.h=imH}im.value=String(m.ini);
-    const fm=F('firstMonth');const fmH=opts(m.r,Math.max(m.r,m.key-1),s.firstMonth,`Auto (${ms(m.ini+1)})`);if(fm.dataset.h!==fmH){fm.innerHTML=fmH;fm.dataset.h=fmH}fm.value=s.firstMonth!=null?String(s.firstMonth):'auto';
+    const km=F('key');const kmH=opts(m.r+1,m.r+60,s.key,m.kStd!=null?`Según el desarrollador (${ms(m.kStd)})`:'Elegir mes…');if(km.dataset.h!==kmH){km.innerHTML=kmH;km.dataset.h=kmH}km.value=s.key!=null?String(s.key):'auto';
+    const im=F('iniMonth');const imH=opts(m.r,lastM,m.ini);if(im.dataset.h!==imH){im.innerHTML=imH;im.dataset.h=imH}im.value=String(m.ini);
+    const fm=F('firstMonth');const fmH=opts(m.r,lastM,s.firstMonth,`Auto (${ms(m.ini+1)})`);if(fm.dataset.h!==fmH){fm.innerHTML=fmH;fm.dataset.h=fmH}fm.value=s.firstMonth!=null?String(s.firstMonth):'auto';
     // modified flags
-    const mod={resDate:s.resDate!==todayISO(),resAmt:s.resAmt!==cfg.res,iniMonth:s.iniMonth!=null,iniPct:Math.abs(s.iniPct-cfg.pIni)>1e-9,firstMonth:s.firstMonth!=null,cuotaFija:s.cuotaFija!=null,endPct:Math.abs(s.endPct-cfg.pEnd)>1e-9,price:s.price!=null};
+    const mod={key:s.key!=null,resDate:s.resDate!==todayISO(),resAmt:s.resAmt!==cfg.res,iniMonth:s.iniMonth!=null,iniPct:Math.abs(s.iniPct-cfg.pIni)>1e-9,firstMonth:s.firstMonth!=null,cuotaFija:s.cuotaFija!=null,endPct:Math.abs(s.endPct-cfg.pEnd)>1e-9,price:s.price!=null};
     let any=Object.keys(s.locks).length>0;
     for(const k in mod){root.querySelector(`[data-f="${k}"]`).classList.toggle('mod',mod[k]);if(mod[k])any=true}
     $('[data-reset]').classList.toggle('hot',any);
+    $('[data-livetxt]').textContent=any?'Con cambios respecto al plan estándar':'Fechas, montos y precio';
+    root.querySelector('.live').classList.toggle('changed',any);
     if(cfg.onUnit)cfg.onUnit(m.u);
   }
 
-  unitsEl.addEventListener('change',e=>{s.u=e.target.value;s.price=null;render()});
+  unitsEl.addEventListener('change',e=>{s.u=e.target.value;s.price=null;s.key=null;s.locks={};render()});
   const on=(k,fn,ev='input')=>F(k).addEventListener(ev,e=>{fn(e.target.value);render()});
+  on('key',v=>{s.key=v==='auto'?null:Number(v);s.locks={}},'change');
   on('resDate',v=>{s.resDate=parseISO(v)?v:todayISO()},'change');
   on('resAmt',v=>{const x=num(v);s.resAmt=x==null?cfg.res:x});
   on('iniMonth',v=>{s.iniMonth=Number(v)},'change');
