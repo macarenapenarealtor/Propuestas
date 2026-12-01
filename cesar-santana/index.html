@@ -309,7 +309,79 @@ figure{margin:0}
 .fg h5{margin:0 0 10px;font:600 10.5px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
 .fg .fields{padding:0}
 .fg.one .fields{grid-template-columns:minmax(0,1fr)}
-#map{height:clamp(360px,50vw,520px);border-radius:12px;margin-top:24px;background:var(--sand);z-index:1}
+/* presentation slides: one idea per screen */
+:root{--navh:53px}
+html{scroll-padding-top:var(--navh)}
+.alt{background:var(--sand2)}
+.locgrid{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr);margin-top:22px}
+@media(min-width:960px){.locgrid{grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:center}}
+.locgrid .omap{height:clamp(300px,56vh,560px);border-radius:12px}
+.sgrid{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.sgrid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}}
+.sgrid .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gal.one{margin-top:0}
+.gal.one .strip figure{flex-basis:100%}
+.gal.one .strip img{aspect-ratio:3/2;max-height:58vh}
+.amenchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.amenchips span{font-size:13px;background:var(--sand);border-radius:30px;padding:6px 12px}
+.ucards{margin-top:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sgrid .plano{margin:0}
+.sgrid .plano img{max-height:min(62vh,520px)}
+.sgrid .plano #osImg{max-height:min(60vh,480px);width:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;border-radius:0;margin:0 auto}
+.pin.beach{background:#2f8fb3;width:26px;height:26px}
+.pin.beach span{font-size:10px}
+.leaflet-tooltip.tip.main{font-weight:600;color:var(--teal)}
+@media(min-width:900px) and (min-height:560px){
+  html{scroll-snap-type:y proximity}
+  .slide{min-height:calc(100svh - var(--navh));display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
+  .slide.band{padding-top:clamp(22px,4vh,52px);padding-bottom:clamp(22px,4vh,52px)}
+  .slide>.wrap{width:100%}
+  .slide.ohero,.cover.slide{justify-content:flex-start}
+  .slide.ohero img{flex:1 1 0;height:auto;min-height:260px}
+  .cover.slide .mosaic{flex:1 1 0;height:auto;min-height:300px}
+}
+/* payment plan as a timeline */
+.plan{margin-top:16px;gap:14px}
+.uchips{display:flex;flex-wrap:wrap;gap:8px}
+.uchips input{position:absolute;opacity:0;pointer-events:none}
+.uchips label{border:1.5px solid var(--line);border-radius:30px;padding:7px 14px;background:#fff;cursor:pointer;font-size:13.5px}
+.uchips label b{font-weight:600}
+.uchips label span{color:var(--soft);margin-left:8px}
+.uchips input:checked+label{border-color:var(--teal);background:color-mix(in srgb,var(--cuo) 14%,#fff);box-shadow:inset 0 0 0 1px var(--teal)}
+.uchips input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+.paygrid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.paygrid{grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:start}}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tl-i{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) auto;gap:2px 18px;align-items:center;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:12px 18px}
+.tl-i.res{--c:var(--gold)}.tl-i.ini{--c:var(--teal)}.tl-i.cuo{--c:var(--cuo)}.tl-i.end{--c:var(--ink)}
+.tl-when{font-weight:600;font-size:15px;color:var(--teal)}
+.tl-what b{display:block;font-weight:600;font-size:16.5px;line-height:1.3}
+.tl-what small{display:block;font-size:13.5px;color:var(--soft);margin-top:2px}
+.tl-amt{font:600 clamp(20px,2.1vw,26px)/1.1 Poppins,sans-serif;text-align:right;white-space:nowrap}
+.tl-amt em{font-style:normal;font-size:.5em;font-weight:500;margin-left:5px}
+.tl-i.cuo{background:var(--teal);border-color:var(--teal);border-left-color:var(--cuo);color:#fff;padding:16px 18px}
+.tl-i.cuo .tl-when{color:#bfe1da}
+.tl-i.cuo .tl-what small{color:#cfe5e1}
+.tl-i.cuo .tl-amt{font-size:clamp(26px,3vw,38px)}
+@media(max-width:640px){.tl-i{grid-template-columns:minmax(0,1fr) auto}.tl-when{grid-column:1/-1;font-size:13px}}
+.paycol{display:grid;gap:12px}
+.paybox{display:grid;gap:12px;background:var(--sand);border-radius:14px;padding:16px 18px}
+.ptot span{font:600 10.5px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.ptot b{display:block;font:600 clamp(24px,2.4vw,30px)/1.15 Poppins,sans-serif;color:var(--ink);margin-top:6px}
+.ptot small{display:block;font-size:13.5px;color:var(--soft);margin-top:4px}
+.pb{display:flex;gap:3px;height:14px}
+.pb i{border-radius:4px}
+.pb i.ini,.pbl .ini i{background:var(--teal)}
+.pb i.cuo,.pbl .cuo i{background:var(--cuo)}
+.pb i.end,.pbl .end i{background:var(--ink)}
+.pbl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px;font-size:14px}
+.pbl li{display:flex;align-items:center;gap:8px}
+.pbl i{width:10px;height:10px;border-radius:3px;flex:none}
+.pbl b{margin-left:auto;font-weight:600}
+.paybox .note{margin:0;font-size:13.5px}
+.paycol .fgroups{grid-template-columns:minmax(0,1fr)}
+.paycol .tablewrap{max-height:320px}
+#map{height:clamp(320px,min(50vw,58vh),520px);border-radius:12px;margin-top:24px;background:var(--sand);z-index:1}
 .pin{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--teal);border:2.5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3)}
 .pin span{transform:rotate(45deg);color:#fff;font:600 13px Poppins,sans-serif}
 .pin.extra{background:var(--gold)}
@@ -381,7 +453,7 @@ footer p{margin:0 0 7px;max-width:110ch}
 </nav>
 
 <!-- COVER -->
-<header class="cover" id="inicio">
+<header class="cover slide" id="inicio">
   <div class="mosaic">
     <img src="img/eden-portada.jpg" style="object-position:50% 100%" alt="Piscina y jardines de Eden Suites entre los edificios">
     <img src="img/sun-hero.jpg" alt="Piscina de Sun Garden frente a los edificios">
@@ -394,7 +466,7 @@ footer p{margin:0 0 7px;max-width:110ch}
   </div>
 </header>
 
-<section class="band">
+<section class="slide band">
   <div class="wrap">
     <p class="kick">Lo que usted busca</p>
     <div class="seek">
@@ -413,7 +485,7 @@ footer p{margin:0 0 7px;max-width:110ch}
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="slide band alt">
   <div class="wrap">
     <h2 class="rule">Qué conviene comparar entre las cuatro</h2>
     <p class="lead">Si la idea es disfrutarla con su esposa y que se rente el resto del año, el precio no es lo único que importa.</p>
@@ -427,276 +499,177 @@ footer p{margin:0 0 7px;max-width:110ch}
 
 <!-- ================= OPCIÓN 1 · EDEN SUITES ================= -->
 <article id="eden">
-  <div class="ohero">
+  <section class="slide ohero">
     <img src="img/eden-portada-ancha.jpg" style="object-position:50% 100%" alt="Piscina y jardines de Eden Suites entre los edificios" loading="lazy">
     <div class="obox"><span class="otag">Opción 1 · El Cortecito</span><h2>Eden Suites</h2><div class="loc">EL CORTECITO</div><div class="by">En plano · Entrega octubre 2028</div></div>
-  </div>
-  <div class="omap" data-omap="eden" role="region" aria-label="Mapa con la ubicación de Eden Suites"></div>
-  <section class="band">
-    <div class="wrap intro">
-      <div>
-        <p class="kick">A pasos de la playa · Bávaro</p>
-        <h3 class="rule">A 5 minutos caminando de la playa</h3>
-        <p class="lead">Salir caminando a la playa de Bávaro en cinco minutos, con restaurantes y cafés alrededor. Eden Suites gira en torno a un gran núcleo verde tropical con dos piscinas, gazebo con lounge, bar y BBQ, y sus apartamentos de 65 m² abren a balcón o a patio privado.</p>
-        <div class="facts">
-          <div><svg class="ic"><use href="#i-bed"/></svg><b>1 habitación</b><span>65 m² de construcción</span></div>
-          <div><svg class="ic"><use href="#i-sun"/></svg><b>Balcón o patio</b><span>Patio privado de 24 m² en primer nivel</span></div>
-          <div><svg class="ic"><use href="#i-wave"/></svg><b>5 min caminando</b><span>A la playa de Bávaro</span></div>
-          <div><svg class="ic"><use href="#i-bell"/></svg><b>Lobby con recepción</b><span>Como llegar a un hotel</span></div>
-          <div><svg class="ic"><use href="#i-lift"/></svg><b>Ascensor</b><span>En cada bloque</span></div>
-          <div><svg class="ic"><use href="#i-home"/></svg><b>Renta corta</b><span>Zona de alta demanda</span></div>
-        </div>
-        <p class="fin">Es justo lo que más busca quien renta en Punta Cana: <b>la playa caminando</b>, con restaurantes, bares y cafés alrededor, y a 7 minutos de Downtown.</p>
-      </div>
-      <aside class="pbox">
-        <div class="pmain"><div class="plab">Precio desde</div><div class="pval num">USD 124,950</div></div>
-        <div class="psub">
-          <div><div class="plab">Superficie</div><b>65 m²</b></div>
-          <div><div class="plab">Entrega</div><b>Oct 2028</b></div>
-        </div>
-        <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Eden%20Suites%20El%20Cortecito&amp;query_place_id=ChIJae5bEQDtqI4ROl_bCbQmipg" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Ver ubicación en Google Maps</a>
-      </aside>
-    </div>
-    <div class="wrap calcwrap">
-      <h3 class="rule">Su plan de pago</h3>
-      <p class="lead">Calculado con la reserva hoy y el 15% a la firma, a los 30 días. Elija el apartamento y ajuste en vivo lo que quiera revisar.</p>
-      <div class="calc" data-calc="eden"></div>
-    </div>
-    <div class="wrap apt">
-      <figure class="plano"><img id="edenPlano" src="img/eden-plano-1h-balcon.jpg" alt="Plano del apartamento de 1 habitación con balcón" loading="lazy"></figure>
-      <div>
-        <p class="kick" id="edenKick">Su apartamento · 65 m²</p>
-        <p style="margin:0" id="edenLead"></p>
-        <ul class="spaces" id="edenSpaces"></ul>
-        <div class="term">Cocina con tope y backsplash en <b>verde ubatuba</b>, baños en porcelanato y el dormitorio con salida directa al balcón o al patio.</div>
-        <figure style="margin-top:16px"><img src="img/eden-interior.jpg" alt="Sala, comedor y cocina" loading="lazy" style="border-radius:10px;width:100%"><figcaption class="cap">Sala, comedor y cocina. Imagen ilustrativa.</figcaption></figure>
-      </div>
-    </div>
   </section>
-  <section class="band place">
+  <section class="slide band place">
     <div class="wrap">
-      <p class="kick">El Cortecito · Bávaro</p>
-      <h3 class="rule">La playa, caminando</h3>
-      <div class="pgrid">
-        <div>
-          <ul class="amen">
-            <li><svg class="ic"><use href="#i-check"/></svg>2 piscinas con asoleaderos</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Gazebo con doble lounge</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Bar y área de BBQ</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Gimnasio</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Lobby con recepción</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Gran área verde central</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Ascensor en cada bloque</li>
-          </ul>
-        </div>
+      <p class="kick">Eden Suites · Ubicación</p>
+      <h3 class="rule">A 5 minutos caminando de la playa</h3>
+      <div class="locgrid">
+        <div class="omap" data-omap="eden" role="region" aria-label="Mapa con la ubicación de Eden Suites, la playa, Downtown y el aeropuerto"></div>
         <div>
           <ul class="dist">
-            <li><b>5<small>min</small></b><span>Caminando a la playa</span></li>
+            <li><b>5<small>min</small></b><span>Caminando a la playa de Bávaro</span></li>
             <li><b>7<small>min</small></b><span>Downtown Punta Cana</span></li>
-            <li><b>10<small>min</small></b><span>Hospital IMG</span></li>
             <li><b>25<small>min</small></b><span>Aeropuerto Internacional de Punta Cana</span></li>
+            <li><b>10<small>min</small></b><span>Hospital IMG</span></li>
           </ul>
           <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Eden%20Suites%20El%20Cortecito&amp;query_place_id=ChIJae5bEQDtqI4ROl_bCbQmipg" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Abrir en Google Maps</a>
         </div>
       </div>
-      <div class="gal">
+    </div>
+  </section>
+  <section class="slide band">
+    <div class="wrap sgrid">
+      <div>
+        <p class="kick">El proyecto</p>
+        <h3 class="rule">Un núcleo verde con dos piscinas</h3>
+        <p class="lead">Salir caminando a la playa de Bávaro en cinco minutos, con restaurantes y cafés alrededor. Eden Suites gira en torno a un gran núcleo verde tropical con dos piscinas, gazebo con lounge, bar y BBQ.</p>
+        <div class="facts">
+          <div><svg class="ic"><use href="#i-wave"/></svg><b>5 min caminando</b><span>A la playa de Bávaro</span></div>
+          <div><svg class="ic"><use href="#i-bell"/></svg><b>Lobby con recepción</b><span>Como llegar a un hotel</span></div>
+          <div><svg class="ic"><use href="#i-sun"/></svg><b>2 piscinas</b><span>Gazebo, bar y BBQ</span></div>
+          <div><svg class="ic"><use href="#i-home"/></svg><b>Renta corta</b><span>Zona de alta demanda</span></div>
+        </div>
+        <div class="amenchips"><span>Gimnasio</span><span>Gran área verde central</span><span>Ascensor en cada bloque</span><span>Asoleaderos</span></div>
+      </div>
+      <div class="gal one">
         <div class="strip">
-          <figure><img src="img/eden-fachada.jpg" alt="Edificios de Eden Suites entre palmeras" loading="lazy"><span class="chip">Fachada</span></figure>
+          <figure><img src="img/eden-portada.jpg" style="object-position:50% 100%" alt="Piscina entre los edificios" loading="lazy"><span class="chip">Piscina</span></figure>
           <figure><img src="img/eden-gazebo.jpg" alt="Gazebo y piscinas vistos desde arriba" loading="lazy"><span class="chip">Gazebo y piscinas</span></figure>
+          <figure><img src="img/eden-fachada.jpg" alt="Edificios de Eden Suites entre palmeras" loading="lazy"><span class="chip">Fachada</span></figure>
           <figure><img src="img/eden-lobby.jpg" alt="Lobby con recepción" loading="lazy"><span class="chip">Lobby</span></figure>
-          <figure><img src="img/eden-piscina.jpg" alt="Piscina con asoleaderos" loading="lazy"><span class="chip">Piscina</span></figure>
+          <figure><img src="img/eden-piscina.jpg" alt="Piscina con asoleaderos" loading="lazy"><span class="chip">Asoleaderos</span></figure>
           <figure><img src="img/eden-gimnasio.jpg" alt="Gimnasio" loading="lazy"><span class="chip">Gimnasio</span></figure>
         </div>
-        <div class="galnav"><small style="color:#bfe1da">Imágenes ilustrativas del desarrollador</small><div><button type="button" data-dir="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-dir="1" aria-label="Foto siguiente">&#8594;</button></div></div>
+        <div class="galnav"><small>Imágenes ilustrativas del desarrollador</small><div><button type="button" data-dir="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-dir="1" aria-label="Foto siguiente">&#8594;</button></div></div>
       </div>
+    </div>
+  </section>
+  <section class="slide band alt">
+    <div class="wrap sgrid">
+      <figure class="plano"><img id="edenPlano" src="img/eden-plano-1h-balcon.jpg" alt="Plano del apartamento de 1 habitación con balcón" loading="lazy"></figure>
+      <div>
+        <p class="kick">El apartamento de su interés</p>
+        <h3 class="rule">1 habitación · 65 m²</h3>
+        <p class="lead" id="edenLead"></p>
+        <div class="seg ucards" data-units-for="eden" role="radiogroup" aria-label="Elija el apartamento"></div>
+        <ul class="spaces" id="edenSpaces"></ul>
+        <div class="term">Cocina con tope en <b>verde ubatuba</b>, baños en porcelanato y el dormitorio con salida directa al balcón o al patio.</div>
+      </div>
+    </div>
+  </section>
+  <section class="slide band">
+    <div class="wrap">
+      <p class="kick">Eden Suites</p>
+      <h3 class="rule">Su plan de pago</h3>
+      <p class="lead">Con la reserva hoy y el 15% a la firma, a los 30 días.</p>
+      <div class="calc" data-calc="eden"></div>
     </div>
   </section>
 </article>
 
 <!-- ================= OPCIÓN 2 · SUN GARDEN ================= -->
 <article id="sun">
-  <div class="ohero">
+  <section class="slide ohero">
     <img src="img/sun-hero.jpg" alt="Piscina de Sun Garden frente a los edificios" loading="lazy">
     <div class="obox"><span class="otag">Opción 2 · Cabeza de Toro</span><h2>Sun Garden</h2><div class="loc">CORAL GOLF RESORT</div><div class="by">En plano · Entrega septiembre 2028 o enero 2029</div></div>
-  </div>
-  <div class="omap" data-omap="sun" role="region" aria-label="Mapa con la ubicación de Sun Garden"></div>
-  <section class="band">
-    <div class="wrap intro">
-      <div>
-        <p class="kick">Golf, lago y tranquilidad</p>
-        <h3 class="rule">Con vista al golf y al lago</h3>
-        <p class="lead">Sun Garden está dentro de Coral Golf Resort, una comunidad con campo de golf de 18 hoyos, un lago de 49,000 m², casa club, canchas de pádel y tenis, y su propio hotel. El proyecto suma rooftop bar, swim up, spa y coworking, todo con vista al golf y al lago.</p>
-        <div class="facts">
-          <div><svg class="ic"><use href="#i-sun"/></svg><b>Vista al golf y al lago</b><span>En las 192 unidades</span></div>
-          <div><svg class="ic"><use href="#i-wave"/></svg><b>Swim up y pool bar</b><span>Rooftop con bar panorámico</span></div>
-          <div><svg class="ic"><use href="#i-bell"/></svg><b>Spa y gimnasio</b><span>Coworking y cafetería</span></div>
-          <div><svg class="ic"><use href="#i-home"/></svg><b>Gestión vacacional</b><span>Opcional</span></div>
-          <div><svg class="ic"><use href="#i-key"/></svg><b>Pearl Beach Club</b><span>Tarifa preferencial</span></div>
-          <div><svg class="ic"><use href="#i-pin"/></svg><b>5 min</b><span>A la playa más cercana</span></div>
-        </div>
-        <p class="fin">Los propietarios tienen <b>tarifa preferencial en Pearl Beach Club</b>, descuentos para sus invitados y transporte desde la casa club.</p>
-      </div>
-      <aside class="pbox">
-        <div class="pmain"><div class="plab">Precio desde</div><div class="pval num">USD 159,500</div></div>
-        <div class="psub">
-          <div><div class="plab">Fase 1</div><b>Sep 2028</b></div>
-          <div><div class="plab">Fase 2</div><b>Ene 2029</b></div>
-        </div>
-        <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Sun%20Garden%20Punta%20Cana&amp;query_place_id=ChIJ6UIKagCTqI4RWoXv9rhh7to" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Ver ubicación en Google Maps</a>
-        <p class="aside-note">Unidades de 1, 2 y 3 habitaciones. El precio final depende de la unidad que elijamos.</p>
-      </aside>
-    </div>
-    <div class="wrap calcwrap">
-      <h3 class="rule">Su plan de pago</h3>
-      <p class="lead">Calculado con la reserva hoy y el 20% a la firma, a los 30 días, sobre el precio de entrada. Elija la fase y, si vemos una unidad en particular, cambio el precio en vivo.</p>
-      <div class="calc" data-calc="sun"></div>
-    </div>
-    <div class="wrap apt">
-      <figure><img src="img/sun-sala.jpg" alt="Sala y comedor de un apartamento de Sun Garden" loading="lazy" style="border-radius:10px;width:100%"><figcaption class="cap">Sala y comedor. Render del desarrollador con fines ilustrativos.</figcaption></figure>
-      <div>
-        <p class="kick">Su apartamento</p>
-        <p style="margin:0">Arquitectura contemporánea, cocinas abiertas y magníficas terrazas. Se entrega con:</p>
-        <ul class="spaces">
-          <li>Estufa</li><li>Horno</li><li>Extractor</li><li>Aires acondicionados</li>
-        </ul>
-        <div class="term"><b>Gestión vacacional opcional:</b> puede rentarlo por su cuenta o dejarlo en manos de la administración, y venir con su esposa cuando lo deseen.</div>
-      </div>
-    </div>
-    <div class="wrap gal">
-      <div class="strip">
-        <figure><img src="img/sun-cocina.jpg" alt="Cocina abierta con isla" loading="lazy"><span class="chip">Cocina abierta</span></figure>
-        <figure><img src="img/sun-comedor.jpg" alt="Comedor y cocina" loading="lazy"><span class="chip">Comedor</span></figure>
-        <figure><img src="img/sun-hab.jpg" alt="Dormitorio" loading="lazy"><span class="chip">Dormitorio</span></figure>
-        <figure><img src="img/sun-bano.jpg" alt="Baño" loading="lazy"><span class="chip">Baño</span></figure>
-        <figure><img src="img/sun-balcon.jpg" alt="Terraza con vista al golf" loading="lazy"><span class="chip">Terraza</span></figure>
-        <figure><img src="img/sun-terraza.jpg" alt="Terraza con piscina" loading="lazy"><span class="chip">Terraza</span></figure>
-      </div>
-      <div class="galnav"><small>Renders del desarrollador con fines ilustrativos</small><div><button type="button" data-dir="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-dir="1" aria-label="Foto siguiente">&#8594;</button></div></div>
-    </div>
   </section>
-  <section class="band place">
+  <section class="slide band place">
     <div class="wrap">
-      <p class="kick">Coral Golf Resort · Cabeza de Toro</p>
+      <p class="kick">Sun Garden · Ubicación</p>
       <h3 class="rule">Golf, lago y la playa a 5 minutos</h3>
-      <div class="pgrid">
-        <div>
-          <ul class="amen">
-            <li><svg class="ic"><use href="#i-check"/></svg>Campo de golf de 18 hoyos</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Lago de 49,000 m² con actividades acuáticas</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Casa club de 20,000 m²</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Pádel, tenis y fútbol</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>La Coralina: restaurante y piscina estilo playa</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Hotel de 100 habitaciones</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Paseo alrededor del lago</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Áreas para niños y mascotas</li>
-          </ul>
-        </div>
+      <div class="locgrid">
+        <div class="omap" data-omap="sun" role="region" aria-label="Mapa con la ubicación de Sun Garden, la playa, Downtown y el aeropuerto"></div>
         <div>
           <ul class="dist">
             <li><b>3<small>min</small></b><span>Pearl Beach Club</span></li>
             <li><b>5<small>min</small></b><span>La playa más cercana</span></li>
-            <li><b>10<small>min</small></b><span>Aeropuerto Internacional de Punta Cana</span></li>
             <li><b>10<small>min</small></b><span>Downtown Mall y Blue Mall</span></li>
+            <li><b>10<small>min</small></b><span>Aeropuerto Internacional de Punta Cana</span></li>
           </ul>
           <div class="near"><span>Bávaro Adventure Park · 4 min</span><span>Coco Bongo, Imagine y Maroca · 5 min</span><span>Centros médicos · 10 min</span></div>
           <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Sun%20Garden%20Punta%20Cana&amp;query_place_id=ChIJ6UIKagCTqI4RWoXv9rhh7to" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Abrir en Google Maps</a>
         </div>
       </div>
-      <figure class="wide"><img src="img/sun-golf.jpg" alt="Vista aérea de Sun Garden junto al campo de golf" loading="lazy"><figcaption>Sun Garden junto al campo de golf de Coral Golf Resort. Render del desarrollador con fines ilustrativos.</figcaption></figure>
-      <div class="gal">
+    </div>
+  </section>
+  <section class="slide band">
+    <div class="wrap sgrid">
+      <div>
+        <p class="kick">El proyecto</p>
+        <h3 class="rule">Con vista al golf y al lago</h3>
+        <p class="lead">Sun Garden está dentro de Coral Golf Resort, una comunidad con campo de golf de 18 hoyos, un lago de 49,000 m², casa club, canchas de pádel y tenis, y su propio hotel. El proyecto suma rooftop bar, swim up, spa y coworking.</p>
+        <div class="facts">
+          <div><svg class="ic"><use href="#i-sun"/></svg><b>Vista al golf y al lago</b><span>En las 192 unidades</span></div>
+          <div><svg class="ic"><use href="#i-wave"/></svg><b>Swim up y pool bar</b><span>Rooftop con bar panorámico</span></div>
+          <div><svg class="ic"><use href="#i-home"/></svg><b>Gestión vacacional</b><span>Opcional</span></div>
+          <div><svg class="ic"><use href="#i-key"/></svg><b>Pearl Beach Club</b><span>Tarifa preferencial y transporte</span></div>
+        </div>
+        <div class="amenchips"><span>Golf de 18 hoyos</span><span>Lago de 49,000 m²</span><span>Casa club de 20,000 m²</span><span>Pádel, tenis y fútbol</span><span>Spa y gimnasio</span><span>Coworking</span><span>Hotel de 100 habitaciones</span></div>
+      </div>
+      <div class="gal one">
         <div class="strip">
-          <figure><img src="img/sun-rooftop.jpg" alt="Rooftop bar" loading="lazy"><span class="chip">Rooftop bar</span></figure>
+          <figure><img src="img/sun-golf.jpg" alt="Vista aérea junto al campo de golf" loading="lazy"><span class="chip">Junto al golf</span></figure>
           <figure><img src="img/sun-vista.jpg" alt="Piscina con vista al golf y al lago" loading="lazy"><span class="chip">Vista al lago</span></figure>
+          <figure><img src="img/sun-rooftop.jpg" alt="Rooftop bar" loading="lazy"><span class="chip">Rooftop bar</span></figure>
+          <figure><img src="img/sun-piscina.jpg" alt="Piscina" loading="lazy"><span class="chip">Piscina</span></figure>
           <figure><img src="img/sun-spa.jpg" alt="Spa" loading="lazy"><span class="chip">Spa</span></figure>
           <figure><img src="img/sun-gimnasio.jpg" alt="Gimnasio" loading="lazy"><span class="chip">Gimnasio</span></figure>
           <figure><img src="img/sun-casaclub.jpg" alt="Casa club de Coral Golf Resort" loading="lazy"><span class="chip">Casa club</span></figure>
           <figure><img src="img/sun-lago.jpg" alt="Edificios frente al lago al atardecer" loading="lazy"><span class="chip">El lago</span></figure>
         </div>
-        <div class="galnav"><small style="color:#bfe1da">Renders del desarrollador con fines ilustrativos</small><div><button type="button" data-dir="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-dir="1" aria-label="Foto siguiente">&#8594;</button></div></div>
+        <div class="galnav"><small>Renders del desarrollador con fines ilustrativos</small><div><button type="button" data-dir="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-dir="1" aria-label="Foto siguiente">&#8594;</button></div></div>
       </div>
+    </div>
+  </section>
+  <section class="slide band alt">
+    <div class="wrap sgrid">
+      <div class="gal one">
+        <div class="strip">
+          <figure><img src="img/sun-sala.jpg" alt="Sala y comedor" loading="lazy"><span class="chip">Sala y comedor</span></figure>
+          <figure><img src="img/sun-cocina.jpg" alt="Cocina abierta con isla" loading="lazy"><span class="chip">Cocina abierta</span></figure>
+          <figure><img src="img/sun-hab.jpg" alt="Dormitorio" loading="lazy"><span class="chip">Dormitorio</span></figure>
+          <figure><img src="img/sun-bano.jpg" alt="Baño" loading="lazy"><span class="chip">Baño</span></figure>
+          <figure><img src="img/sun-balcon.jpg" alt="Terraza con vista al golf" loading="lazy"><span class="chip">Terraza</span></figure>
+        </div>
+        <div class="galnav"><small>Renders del desarrollador con fines ilustrativos</small><div><button type="button" data-dir="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-dir="1" aria-label="Foto siguiente">&#8594;</button></div></div>
+      </div>
+      <div>
+        <p class="kick">El apartamento de su interés</p>
+        <h3 class="rule">1, 2 y 3 habitaciones con vista al golf</h3>
+        <p class="lead">Desde USD 159,500. El precio final depende de la unidad que elijamos. Elija la fase de entrega:</p>
+        <div class="seg ucards" data-units-for="sun" role="radiogroup" aria-label="Elija la fase de entrega"></div>
+        <ul class="spaces"><li>Estufa</li><li>Horno</li><li>Extractor</li><li>Aires acondicionados</li></ul>
+        <div class="term"><b>Gestión vacacional opcional:</b> puede rentarlo por su cuenta o dejarlo en manos de la administración, y venir con su esposa cuando lo deseen.</div>
+      </div>
+    </div>
+  </section>
+  <section class="slide band">
+    <div class="wrap">
+      <p class="kick">Sun Garden</p>
+      <h3 class="rule">Su plan de pago</h3>
+      <p class="lead">Con la reserva hoy y el 20% a la firma, a los 30 días, sobre el precio de entrada.</p>
+      <div class="calc" data-calc="sun"></div>
     </div>
   </section>
 </article>
 
 <!-- ================= OPCIÓN 3 · NAVIVA ================= -->
 <article id="naviva">
-  <div class="ohero">
+  <section class="slide ohero">
     <img src="img/nav-piscina.jpg" alt="Apartamentos de Naviva frente a la piscina" loading="lazy">
     <div class="obox"><span class="otag">Opción 3 · Downtown</span><h2>Naviva</h2><div class="loc">DOWNTOWN PUNTA CANA</div><div class="by">En plano · Entrega diciembre 2028</div></div>
-  </div>
-  <div class="omap" data-omap="naviva" role="region" aria-label="Mapa con la ubicación de Naviva"></div>
-  <section class="band">
-    <div class="wrap intro">
-      <div>
-        <p class="kick">Residencial boutique · 89 unidades</p>
-        <h3 class="rule">La naturaleza dentro de cada espacio</h3>
-        <p class="lead">Naviva es un residencial boutique de solo 89 unidades, con diseño biofílico que integra la naturaleza en cada espacio. Tiene piscina infinity en el rooftop, spa, área wellness y coworking, y está a un minuto de Caribbean Lake Park y a tres de Coco Bongo.</p>
-        <div class="facts">
-          <div><svg class="ic"><use href="#i-bed"/></svg><b>1 hab + estudio</b><span>100 m²</span></div>
-          <div><svg class="ic"><use href="#i-wave"/></svg><b>Swim up</b><span>En el nivel 1</span></div>
-          <div><svg class="ic"><use href="#i-sun"/></svg><b>Piscina infinity</b><span>En el rooftop</span></div>
-          <div><svg class="ic"><use href="#i-bell"/></svg><b>Spa y wellness</b><span>Gimnasio y coworking</span></div>
-          <div><svg class="ic"><use href="#i-shield"/></svg><b>CONFOTUR</b><span>Clasifica para sus beneficios</span></div>
-          <div><svg class="ic"><use href="#i-level"/></svg><b>5 niveles</b><span>89 unidades en total</span></div>
-        </div>
-        <p class="fin">Su apartamento de 1 habitación + estudio tiene <b>100 m²</b>: espacio de sobra para los dos.</p>
-      </div>
-      <aside class="pbox">
-        <div class="pmain"><div class="plab">Precio desde</div><div class="pval num">USD 206,000</div></div>
-        <div class="psub">
-          <div><div class="plab">Superficie</div><b>100 m²</b></div>
-          <div><div class="plab">Entrega</div><b>Dic 2028</b></div>
-        </div>
-        <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Naviva%20Residences%20Punta%20Cana&amp;query_place_id=ChIJV_BJPQCTqI4RLwRSiwCaS8o" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Ver ubicación en Google Maps</a>
-        <p class="aside-note">También hay formas de pago con descuento: 50% de inicial y 50% contra entrega, o 80% de inicial y 20% contra entrega.</p>
-      </aside>
-    </div>
-    <div class="wrap calcwrap">
-      <h3 class="rule">Su plan de pago</h3>
-      <p class="lead">Calculado con la reserva hoy y el 20% de inicial a los 30 días, sobre el precio de entrada. Ajuste en vivo lo que quiera revisar, incluso las formas de pago con descuento.</p>
-      <div class="calc" data-calc="naviva"></div>
-    </div>
-    <div class="wrap apt">
-      <figure class="plano"><img src="img/nav-plano-b.jpg" alt="Plano del apartamento B de 1 habitación más estudio" loading="lazy"></figure>
-      <div>
-        <p class="kick">Su apartamento · 100 m²</p>
-        <p style="margin:0">Apartamento B: 1 habitación más estudio, en los niveles 1, 2 y 3. En el nivel 1, con swim up.</p>
-        <ul class="spaces">
-          <li>1 habitación</li><li>Estudio</li><li>Sala y comedor</li><li>Cocina</li><li>Terraza</li><li>Swim up en el nivel 1</li>
-        </ul>
-        <div class="term"><b>CONFOTUR:</b> Naviva clasifica para los beneficios de la ley, que exonera el impuesto de transferencia (3%) y el IPI por 15 años.</div>
-        <p class="cap">Plano del apartamento B · 100 m². Imagen ilustrativa.</p>
-      </div>
-    </div>
-    <div class="wrap gal">
-      <div class="strip">
-        <figure><img src="img/nav-interior.jpg" alt="Sala con terraza" loading="lazy"><span class="chip">Interior</span></figure>
-        <figure><img src="img/nav-lobby.jpg" alt="Lobby" loading="lazy"><span class="chip">Lobby</span></figure>
-        <figure><img src="img/nav-bar.jpg" alt="Área de bar entre jardines" loading="lazy"><span class="chip">Área de bar</span></figure>
-        <figure><img src="img/nav-piscina-aerea.jpg" alt="Piscina vista desde arriba" loading="lazy"><span class="chip">Piscina</span></figure>
-        <figure><img src="img/nav-fachada.jpg" alt="Fachada de Naviva" loading="lazy"><span class="chip">Fachada</span></figure>
-      </div>
-      <div class="galnav"><small>Renders del desarrollador con fines ilustrativos</small><div><button type="button" data-dir="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-dir="1" aria-label="Foto siguiente">&#8594;</button></div></div>
-    </div>
   </section>
-  <section class="band place">
+  <section class="slide band place">
     <div class="wrap">
-      <p class="kick">Downtown · El corazón de Punta Cana</p>
+      <p class="kick">Naviva · Ubicación</p>
       <h3 class="rule">Aquí está pasando todo</h3>
       <p class="lead" style="color:#d4e6e2">El aeropuerto cerró 2025 con récord de pasajeros y en 2027 llega el DoubleTree by Hilton.</p>
-      <div class="pgrid">
-        <div>
-          <ul class="amen">
-            <li><svg class="ic"><use href="#i-check"/></svg>Piscina infinity en el rooftop</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Piscina y swim up</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Área de bar y lounge</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Lobby elegante</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Spa y área wellness</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Gimnasio equipado</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Kids lounge</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Coworking</li>
-          </ul>
-        </div>
+      <div class="locgrid">
+        <div class="omap" data-omap="naviva" role="region" aria-label="Mapa con la ubicación de Naviva, la playa, Downtown y el aeropuerto"></div>
         <div>
           <ul class="dist">
             <li><b>1<small>min</small></b><span>Caribbean Lake Park</span></li>
@@ -704,102 +677,102 @@ footer p{margin:0 0 7px;max-width:110ch}
             <li><b>10<small>min</small></b><span>Playa</span></li>
             <li><b>14<small>min</small></b><span>Aeropuerto Internacional de Punta Cana</span></li>
           </ul>
-          <div class="near"><span>Dolphin Discovery · 2 min</span><span>Hard Rock Café · 3 min</span><span>Dinner in the Sky · 3 min</span><span>Pearl Beach Club · 12 min</span></div>
+          <div class="near"><span>Dolphin Discovery · 2 min</span><span>Hard Rock Café · 3 min</span><span>Pearl Beach Club · 12 min</span></div>
           <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Naviva%20Residences%20Punta%20Cana&amp;query_place_id=ChIJV_BJPQCTqI4RLwRSiwCaS8o" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Abrir en Google Maps</a>
         </div>
       </div>
+    </div>
+  </section>
+  <section class="slide band">
+    <div class="wrap sgrid">
+      <div>
+        <p class="kick">El proyecto</p>
+        <h3 class="rule">Residencial boutique de 89 unidades</h3>
+        <p class="lead">Naviva tiene diseño biofílico, que integra la naturaleza en cada espacio. Suma piscina infinity en el rooftop, spa, área wellness y coworking, a un minuto de Caribbean Lake Park.</p>
+        <div class="facts">
+          <div><svg class="ic"><use href="#i-sun"/></svg><b>Piscina infinity</b><span>En el rooftop</span></div>
+          <div><svg class="ic"><use href="#i-wave"/></svg><b>Swim up</b><span>En el nivel 1</span></div>
+          <div><svg class="ic"><use href="#i-bell"/></svg><b>Spa y wellness</b><span>Gimnasio y coworking</span></div>
+          <div><svg class="ic"><use href="#i-shield"/></svg><b>CONFOTUR</b><span>Clasifica para sus beneficios</span></div>
+        </div>
+        <div class="amenchips"><span>Área de bar y lounge</span><span>Lobby elegante</span><span>Kids lounge</span><span>5 niveles</span></div>
+      </div>
+      <div class="gal one">
+        <div class="strip">
+          <figure><img src="img/nav-fachada.jpg" alt="Fachada de Naviva" loading="lazy"><span class="chip">Fachada</span></figure>
+          <figure><img src="img/nav-piscina-aerea.jpg" alt="Piscina vista desde arriba" loading="lazy"><span class="chip">Piscina</span></figure>
+          <figure><img src="img/nav-lobby.jpg" alt="Lobby" loading="lazy"><span class="chip">Lobby</span></figure>
+          <figure><img src="img/nav-bar.jpg" alt="Área de bar entre jardines" loading="lazy"><span class="chip">Área de bar</span></figure>
+          <figure><img src="img/nav-interior.jpg" alt="Sala con terraza" loading="lazy"><span class="chip">Interior</span></figure>
+        </div>
+        <div class="galnav"><small>Renders del desarrollador con fines ilustrativos</small><div><button type="button" data-dir="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-dir="1" aria-label="Foto siguiente">&#8594;</button></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="slide band alt">
+    <div class="wrap sgrid">
+      <figure class="plano"><img src="img/nav-plano-b.jpg" alt="Plano del apartamento B de 1 habitación más estudio" loading="lazy"></figure>
+      <div>
+        <p class="kick">El apartamento de su interés</p>
+        <h3 class="rule">1 habitación + estudio · 100 m²</h3>
+        <p class="lead">Apartamento B, en los niveles 1, 2 y 3; en el nivel 1, con swim up. Espacio de sobra para los dos.</p>
+        <div class="seg ucards" data-units-for="naviva" role="radiogroup" aria-label="Apartamento"></div>
+        <ul class="spaces"><li>1 habitación</li><li>Estudio</li><li>Sala y comedor</li><li>Cocina</li><li>Terraza</li><li>Swim up en el nivel 1</li></ul>
+        <div class="term"><b>CONFOTUR:</b> exonera el impuesto de transferencia (3%) y el IPI por 15 años.</div>
+      </div>
+    </div>
+  </section>
+  <section class="slide band">
+    <div class="wrap">
+      <p class="kick">Naviva</p>
+      <h3 class="rule">Su plan de pago</h3>
+      <p class="lead">Con la reserva hoy y el 20% de inicial a los 30 días. También hay planes con descuento: 50% y 50%, u 80% y 20%; se ajustan en vivo.</p>
+      <div class="calc" data-calc="naviva"></div>
     </div>
   </section>
 </article>
 
 <!-- ================= OPCIÓN 4 · OASIS LAKE ================= -->
 <article id="oasis">
-  <div class="ohero">
+  <section class="slide ohero">
     <img src="img/oas-lago.jpg" alt="Oasis Lake frente al lago" loading="lazy">
     <div class="obox"><span class="otag">Opción 4 · Downtown</span><h2>Oasis Lake</h2><div class="loc">CARIBBEAN LAKE PARK</div><div class="by">Operado por INNSiDE by Meliá</div></div>
-  </div>
-  <div class="omap" data-omap="oasis" role="region" aria-label="Mapa con la ubicación de Oasis Lake"></div>
-  <section class="band">
-    <div class="wrap intro">
-      <div>
-        <p class="kick">Suites de hotel · 210 unidades</p>
-        <h3 class="rule">Vida de hotel, de verdad</h3>
-        <p class="lead">Usted es dueño de una suite frente al lago más grande de Caribbean Lake Park, operada por INNSiDE by Meliá, y Meliá se encarga de rentarla. El hotel tendrá el centro de convenciones más grande de la zona, con más de 1,500 m² para congresos y eventos corporativos, lo que suma huéspedes de negocios al turismo de temporada.</p>
-        <div class="facts">
-          <div><svg class="ic"><use href="#i-bell"/></svg><b>INNSiDE by Meliá</b><span>Opera y renta su suite</span></div>
-          <div><svg class="ic"><use href="#i-key"/></svg><b>Meliá Rewards Golden</b><span>Más de 380 hoteles en el mundo</span></div>
-          <div><svg class="ic"><use href="#i-users"/></svg><b>Centro de convenciones</b><span>Más de 1,500 m²</span></div>
-          <div><svg class="ic"><use href="#i-area"/></svg><b>15,000 m²</b><span>De zonas comunes</span></div>
-          <div><svg class="ic"><use href="#i-wave"/></svg><b>Frente al lago</b><span>Caribbean Lake Park</span></div>
-          <div><svg class="ic"><use href="#i-bed"/></svg><b>Estudios y 1 hab</b><span>De 46.6 a 107 m²</span></div>
-        </div>
-        <p class="fin">Como propietario recibe la membresía <b>Meliá Rewards Golden</b>, con descuentos, check-in anticipado y check-out tardío en más de 380 hoteles en el mundo.</p>
-      </div>
-      <aside class="pbox">
-        <div class="pmain"><div class="plab">Precio desde</div><div class="pval num">USD 265,000</div></div>
-        <div class="psub">
-          <div><div class="plab">Suites</div><b>46.6–107 m²</b></div>
-          <div><div class="plab">Operador</div><b>Meliá</b></div>
-        </div>
-        <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Oasis%20Lake%20Punta%20Cana&amp;query_place_id=ChIJn2LN5aKTqI4RdnMPeeVBprI" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Ver ubicación en Google Maps</a>
-        <p class="aside-note">Además del plan estándar hay pago anticipado (50% · 30% · 20%) y pago puntual (90% · 10%), con beneficios del desarrollador.</p>
-      </aside>
-    </div>
-    <div class="wrap calcwrap">
-      <h3 class="rule">Su plan de pago</h3>
-      <p class="lead">Plan estándar: 20% al firmar la promesa de compra, 40% durante la construcción y 40% a la entrega, sobre el precio de entrada. Las cuotas se calculan según el mes de entrega.</p>
-      <div class="calc" data-calc="oasis"></div>
-    </div>
-    <div class="wrap levels">
-      <figure class="plano"><img id="osImg" src="img/oas-plano-t01b.jpg" alt="Plano de la suite" loading="lazy" style="max-height:min(60vh,480px);width:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;border-radius:0;margin:0 auto"><figcaption id="osCap"></figcaption></figure>
-      <div>
-        <h3 class="rule">Elija la suite</h3>
-        <p class="lead" style="margin-bottom:16px">Siete tipos de suite, de 46.6 a 107 m². Las Premium suman cocina.</p>
-        <div class="seg suites" id="osSeg"></div>
-        <ul class="lvdet" id="osDet"></ul>
-      </div>
-    </div>
-    <div class="wrap gal">
-      <div class="strip">
-        <figure><img src="img/oas-suite.jpg" alt="Dormitorio de la suite con salida a la terraza" loading="lazy"><span class="chip">Suite</span></figure>
-        <figure><img src="img/oas-sala.jpg" alt="Sala de la suite frente al lago" loading="lazy"><span class="chip">Sala</span></figure>
-        <figure><img src="img/oas-premium.jpg" alt="Suite Premium" loading="lazy"><span class="chip">Suite Premium</span></figure>
-        <figure><img src="img/oas-suite2.jpg" alt="Dormitorio con escritorio" loading="lazy"><span class="chip">Dormitorio</span></figure>
-        <figure><img src="img/oas-bano.jpg" alt="Baño" loading="lazy"><span class="chip">Baño</span></figure>
-      </div>
-      <div class="galnav"><small>Renders del desarrollador con fines ilustrativos</small><div><button type="button" data-dir="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-dir="1" aria-label="Foto siguiente">&#8594;</button></div></div>
-    </div>
   </section>
-  <section class="band place">
+  <section class="slide band place">
     <div class="wrap">
-      <p class="kick">Caribbean Lake Park · Downtown</p>
+      <p class="kick">Oasis Lake · Ubicación</p>
       <h3 class="rule">Frente al lago más grande del parque</h3>
-      <p class="lead" style="color:#d4e6e2">Caribbean Lake Park es el parque de deportes acuáticos más grande del Caribe Oriental, con club de playa privado, circuito de buggies, restaurante y salón de eventos.</p>
-      <div class="pgrid">
-        <div>
-          <ul class="amen">
-            <li><svg class="ic"><use href="#i-check"/></svg>2 restaurantes</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Gastrobar y lounge bar</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Rooftop</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Piscinas y piscina infantil</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Gimnasio</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Centro de convenciones</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Club nocturno</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Esquí acuático, paddle surf y flyboard</li>
-          </ul>
-        </div>
+      <div class="locgrid">
+        <div class="omap" data-omap="oasis" role="region" aria-label="Mapa con la ubicación de Oasis Lake, la playa, Downtown y el aeropuerto"></div>
         <div>
           <ul class="dist">
             <li><b>1<small>min</small></b><span>Downtown y Jumbo Center</span></li>
             <li><b>10<small>min</small></b><span>Playa Cabeza de Toro</span></li>
             <li><b>12<small>min</small></b><span>Aeropuerto Internacional de Punta Cana</span></li>
           </ul>
+          <div class="near"><span>Caribbean Lake Park: esquí acuático, paddle surf y flyboard</span></div>
           <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Oasis%20Lake%20Punta%20Cana&amp;query_place_id=ChIJn2LN5aKTqI4RdnMPeeVBprI" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Abrir en Google Maps</a>
         </div>
       </div>
-      <figure class="wide"><img src="img/oas-aerea.jpg" alt="Vista aérea de Oasis Lake frente al lago de Caribbean Lake Park" loading="lazy"><figcaption>Oasis Lake frente al lago de Caribbean Lake Park. Render del desarrollador con fines ilustrativos.</figcaption></figure>
-      <div class="gal">
+    </div>
+  </section>
+  <section class="slide band">
+    <div class="wrap sgrid">
+      <div>
+        <p class="kick">El proyecto</p>
+        <h3 class="rule">Vida de hotel, de verdad</h3>
+        <p class="lead">Usted es dueño de una suite frente al lago, operada por INNSiDE by Meliá, y Meliá se encarga de rentarla. El centro de convenciones de más de 1,500 m² suma huéspedes de negocios al turismo de temporada.</p>
+        <div class="facts">
+          <div><svg class="ic"><use href="#i-bell"/></svg><b>INNSiDE by Meliá</b><span>Opera y renta su suite</span></div>
+          <div><svg class="ic"><use href="#i-key"/></svg><b>Meliá Rewards Golden</b><span>Más de 380 hoteles en el mundo</span></div>
+          <div><svg class="ic"><use href="#i-users"/></svg><b>Centro de convenciones</b><span>Más de 1,500 m²</span></div>
+          <div><svg class="ic"><use href="#i-area"/></svg><b>15,000 m²</b><span>De zonas comunes</span></div>
+        </div>
+        <div class="amenchips"><span>2 restaurantes</span><span>Gastrobar y lounge bar</span><span>Rooftop</span><span>Piscinas</span><span>Gimnasio</span><span>Club nocturno</span></div>
+      </div>
+      <div class="gal one">
         <div class="strip">
+          <figure><img src="img/oas-aerea.jpg" alt="Vista aérea frente al lago" loading="lazy"><span class="chip">Frente al lago</span></figure>
           <figure><img src="img/oas-piscina.jpg" alt="Piscina frente al hotel" loading="lazy"><span class="chip">Piscina</span></figure>
           <figure><img src="img/oas-lounge.jpg" alt="Open living lounge" loading="lazy"><span class="chip">Lounge</span></figure>
           <figure><img src="img/oas-restaurante.jpg" alt="Restaurante" loading="lazy"><span class="chip">Restaurante</span></figure>
@@ -807,14 +780,34 @@ footer p{margin:0 0 7px;max-width:110ch}
           <figure><img src="img/oas-gimnasio.jpg" alt="Gimnasio" loading="lazy"><span class="chip">Gimnasio</span></figure>
           <figure><img src="img/oas-noche.jpg" alt="El hotel de noche" loading="lazy"><span class="chip">De noche</span></figure>
         </div>
-        <div class="galnav"><small style="color:#bfe1da">Renders del desarrollador con fines ilustrativos</small><div><button type="button" data-dir="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-dir="1" aria-label="Foto siguiente">&#8594;</button></div></div>
+        <div class="galnav"><small>Renders del desarrollador con fines ilustrativos</small><div><button type="button" data-dir="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-dir="1" aria-label="Foto siguiente">&#8594;</button></div></div>
       </div>
+    </div>
+  </section>
+  <section class="slide band alt">
+    <div class="wrap sgrid">
+      <figure class="plano"><img id="osImg" src="img/oas-plano-t01b.jpg" alt="Plano de la suite" loading="lazy"><figcaption id="osCap"></figcaption></figure>
+      <div>
+        <p class="kick">La suite de su interés</p>
+        <h3 class="rule">Estudios y 1 habitación, de 46.6 a 107 m²</h3>
+        <p class="lead">Desde USD 265,000. Las Premium suman cocina. Elija la suite:</p>
+        <div class="seg suites" id="osSeg"></div>
+        <ul class="lvdet" id="osDet"></ul>
+      </div>
+    </div>
+  </section>
+  <section class="slide band">
+    <div class="wrap">
+      <p class="kick">Oasis Lake</p>
+      <h3 class="rule">Su plan de pago</h3>
+      <p class="lead">Plan estándar: 20% al firmar la promesa, 40% durante la construcción y 40% a la entrega. También hay pago anticipado (50% · 30% · 20%) y pago puntual (90% · 10%).</p>
+      <div class="calc" data-calc="oasis"></div>
     </div>
   </section>
 </article>
 
 <!-- ================= COMPARACIÓN ================= -->
-<section class="band" id="comparar">
+<section class="slide band" id="comparar">
   <div class="wrap">
     <h2 class="rule">Las opciones, lado a lado</h2>
     <p class="lead">Lo esencial de cada una para decidir con calma, junto con su esposa.</p>
@@ -845,14 +838,18 @@ footer p{margin:0 0 7px;max-width:110ch}
       </table>
     </div>
     <p class="foot-note">Precios de entrada a noviembre de 2026. El precio final de Sun Garden, Naviva y Oasis Lake depende de la unidad que elijamos.</p>
+  </div>
+</section>
 
-    <h3 class="rule" style="margin-top:48px">Dónde está cada opción</h3>
+<section class="slide band alt" id="mapa">
+  <div class="wrap">
+    <h3 class="rule">Dónde está cada opción</h3>
     <p class="lead">Toque un punto para abrir su ubicación exacta en Google Maps. Naviva y Oasis Lake están a pocos metros, en Downtown: acerque el mapa para verlos por separado.</p>
     <div id="map" role="region" aria-label="Mapa con la ubicación de las cuatro opciones"></div>
   </div>
 </section>
 
-<section class="band" style="background:var(--sand)">
+<section class="slide band" style="background:var(--sand)">
   <div class="wrap next">
     <div>
       <h2 class="rule">El siguiente paso</h2>
@@ -900,10 +897,10 @@ const CFG={
   eden:{
     legend:'Elija el apartamento',
     units:[
-      {id:'a',name:'2do o 3er nivel',sub:'Sin vista a la piscina',price:124950,plano:'balcon'},
-      {id:'b',name:'1er nivel con patio',sub:'Vista trasera y a jardín',price:128100,plano:'patio'},
-      {id:'c',name:'2do o 3er nivel',sub:'Orientada a la piscina',price:131250,plano:'balcon'},
-      {id:'d',name:'1er nivel con patio',sub:'Orientada a la piscina',price:134400,plano:'patio'}
+      {id:'a',name:'2do o 3er nivel',sub:'Sin vista a la piscina',chip:'Sin vista',price:124950,plano:'balcon'},
+      {id:'b',name:'1er nivel con patio',sub:'Vista trasera y a jardín',chip:'Jardín',price:128100,plano:'patio'},
+      {id:'c',name:'2do o 3er nivel',sub:'Orientada a la piscina',chip:'Vista piscina',price:131250,plano:'balcon'},
+      {id:'d',name:'1er nivel con patio',sub:'Orientada a la piscina',chip:'Vista piscina',price:134400,plano:'patio'}
     ],
     res:2000,pIni:.15,pEnd:.50,key:[2028,9],
     onUnit:u=>{
@@ -946,17 +943,16 @@ function Calc(root,id){
   const keyStd=u=>u.key?idx(u.key[0],u.key[1]):(cfg.key?idx(cfg.key[0],cfg.key[1]):null);
   root.innerHTML=`
   <div class="plan">
-    <fieldset class="pick"><legend>${cfg.legend||'Elija el apartamento'}</legend><div class="seg" data-units></div></fieldset>
-    <div class="sum">
-      <div class="result" aria-live="polite"><small>Cuota mensual durante la construcción</small><div class="big num" data-big></div><small data-sub></small></div>
-      <div class="facts2">
-        <div><span>Precio</span><b class="num" data-price></b></div>
-        <div><span>Entrega</span><b data-deliv></b></div>
-      </div>
-    </div>
-    <ol class="steps" data-rows></ol>
-    <div class="warn" data-warn hidden></div>
-    <p class="note">El monto contra entrega se puede cubrir con financiamiento bancario. Yo lo acompaño en ese proceso y en todo el de compra.</p>
+    <div class="uchips" data-units role="radiogroup" aria-label="Apartamento"></div>
+    <div class="paygrid">
+      <ol class="tl" data-rows aria-live="polite"></ol>
+      <div class="paycol">
+      <aside class="paybox">
+        <div class="ptot"><span>Precio</span><b class="num" data-price></b><small data-unitname></small></div>
+        <div data-bar></div>
+        <p class="note">El monto contra entrega se puede financiar con banco. Yo lo acompaño en ese proceso y en todo el de compra.</p>
+        <div class="warn" data-warn hidden></div>
+      </aside>
     <div class="tools2">
       <details class="live">
         <summary><span>Ajustar en vivo</span><small data-livetxt>Fechas, montos y precio</small></summary>
@@ -986,11 +982,17 @@ function Calc(root,id){
         <div class="live-f"><button type="button" class="btn2" data-unlock>Liberar cuotas ajustadas</button></div>
       </details>
     </div>
+      </div>
+    </div>
   </div>`;
   const $=sel=>root.querySelector(sel);
   const F=k=>root.querySelector(`[data-k="${k}"]`);
-  const unitsEl=$('[data-units]');
-  unitsEl.innerHTML=cfg.units.map(x=>`<input type="radio" name="u-${id}" id="u-${id}-${x.id}" value="${x.id}"${s.u===x.id?' checked':''}><label for="u-${id}-${x.id}"><b>${x.name}</b><span>${x.sub}</span><span class="num">${x.pre||''}USD ${fmt(x.price)}</span></label>`).join('');
+  const pickers=[[$('[data-units]'),'c'],[document.querySelector(`[data-units-for="${id}"]`),'k']].filter(x=>x[0]);
+  pickers.forEach(([el,t],pi)=>{
+    el.innerHTML=cfg.units.map(x=>`<input type="radio" name="u${pi}-${id}" id="u${pi}-${id}-${x.id}" value="${x.id}"${s.u===x.id?' checked':''}><label for="u${pi}-${id}-${x.id}">`+(t==='c'?`<b>${x.name}</b><span>${x.chip||x.sub}</span>`:`<b>${x.name}</b><span>${x.sub}</span><span class="num">${x.pre||''}USD ${fmt(x.price)}</span>`)+`</label>`).join('');
+    if(t==='c'&&cfg.units.length<2)el.hidden=true;
+    el.addEventListener('change',e=>{s.u=e.target.value;s.price=null;s.key=null;s.locks={};render()});
+  });
   const p0=Math.round(cfg.pIni*100);
   $('[data-std]').textContent=cfg.res?`Reserva hoy, USD ${fmt(cfg.res)}; inicial del ${p0}% a los 30 días.`:`Inicial del ${p0}% a los 30 días.`;
 
@@ -1041,23 +1043,22 @@ function Calc(root,id){
     const m=model();
     const n=m.months.length;
     const hasRes=s.resAmt>0;
-    const big=$('[data-big]'),sub=$('[data-sub]');
-    $('[data-deliv]').textContent=m.noKey?'A confirmar':ml(m.key);
+    const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
     $('[data-price]').textContent=usd(m.P);
-    if(m.noKey){big.innerHTML='USD — <em>al mes</em>';sub.textContent='Elija el mes de entrega en «Ajustar en vivo» para calcular las cuotas'}
-    else if(!n){big.textContent='Sin cuotas';sub.textContent=m.conTarget>0?'No hay meses de construcción en este escenario':'Este plan no tiene cuotas durante la construcción'}
+    $('[data-unitname]').textContent=`${m.u.name} · ${m.u.sub}`+(/Entrega/.test(m.u.sub)?'':` · Entrega ${m.noKey?'a confirmar':ml(m.key)}`);
+    const L=[];
+    if(hasRes)L.push(['res',s.resDate===todayISO()?'Hoy':dayTxt(m.rd),'Reserva','Separa su apartamento',usd(s.resAmt)]);
+    L.push(['ini',cap(ml(m.ini)),hasRes?'Completa el inicial':'Inicial a la firma',hasRes?`Con la reserva suma ${usd(m.iniTotal)} · ${pctTxt(m.iniTotal/m.P)}`:`${pctTxt(m.iniTotal/m.P)} del precio`,usd(m.comp)]);
+    if(m.noKey)L.push(['cuo','Hasta la entrega','Cuotas mensuales','Elija el mes de entrega en «Ajustar en vivo»','USD —']);
+    else if(!n)L.push(['cuo','Construcción','Sin cuotas durante la construcción',m.conTarget>0?'No quedan meses antes de la entrega':'Este plan no tiene cuotas','USD 0']);
     else{
-      const allEq=m.cuotas.every(c=>c===m.cuotas[0]);
-      const nl=Object.keys(m.locks).length;
-      if(allEq){big.innerHTML=usd(m.cuotas[0])+' <em>al mes</em>';sub.textContent=n===1?`1 cuota, en ${ml(m.months[0])}`:`${n} cuotas, de ${ml(m.months[0])} a ${ml(m.months[n-1])}`}
-      else{big.innerHTML=(m.k>0?usd(m.auto):'Variable')+(m.k>0?' <em>al mes</em>':'');sub.textContent=`${n} cuotas de ${ml(m.months[0])} a ${ml(m.months[n-1])} · ${nl} ajustada${nl===1?'':'s'} a mano`}
+      const allEq=m.cuotas.every(c=>c===m.cuotas[0]);const nl=Object.keys(m.locks).length;
+      L.push(['cuo',n===1?cap(ms(m.months[0])):cap(ms(m.months[0]))+' – '+ms(m.months[n-1]),`${n} cuota${n===1?'':'s'} mensual${n===1?'':'es'}`,`Total ${usd(m.sumC)} · ${pctTxt(m.sumC/m.P)}`+(nl?` · ${nl} ajustada${nl===1?'':'s'}`:''),allEq?usd(m.cuotas[0])+'<em>al mes</em>':(m.k>0?usd(m.auto)+'<em>al mes</em>':'Variable')]);
     }
-    const st=[];
-    if(hasRes)st.push(['res','Reserva',usd(s.resAmt),dayTxt(m.rd),'']);
-    st.push(['ini',hasRes?'Completivo del inicial':'Inicial a la firma',usd(m.comp),ml(m.ini),hasRes?`Inicial total ${usd(m.iniTotal)} · ${pctTxt(m.iniTotal/m.P)}`:pctTxt(m.iniTotal/m.P)]);
-    st.push(['cuo','Cuotas de construcción',usd(m.sumC),m.noKey?'Hasta la entrega':(n?range(m.months[0],m.months[n-1]):'Sin cuotas'),(n?`${n} cuota${n===1?'':'s'} · `:'')+pctTxt(m.sumC/m.P)]);
-    st.push(['end','Contra entrega',usd(m.end),m.noKey?'A la entrega':ml(m.key),pctTxt(m.end/m.P)]);
-    $('[data-rows]').innerHTML=st.map(([c,t,a,w,p],i)=>`<li class="st ${c}"><span class="k">${i+1} · ${t}</span><b class="num">${a}</b><span class="w">${w.charAt(0).toUpperCase()+w.slice(1)}</span>${p?`<span class="p">${p}</span>`:''}</li>`).join('');
+    L.push(['end',m.noKey?'A la entrega':cap(ml(m.key)),'Al recibir el apartamento',`${pctTxt(m.end/m.P)} · se puede financiar con banco`,usd(m.end)]);
+    $('[data-rows]').innerHTML=L.map(([c,wh,wt,sb,am])=>`<li class="tl-i ${c}"><div class="tl-when">${wh}</div><div class="tl-what"><b>${wt}</b><small>${sb}</small></div><div class="tl-amt num">${am}</div></li>`).join('');
+    const seg=[['ini','Inicial',m.iniTotal],['cuo','Cuotas',m.noKey?m.conTarget:m.sumC],['end','Contra entrega',m.end]].filter(x=>x[2]>0);
+    $('[data-bar]').innerHTML=`<div class="pb">${seg.map(([c,t,v])=>`<i class="${c}" style="flex:${v}"></i>`).join('')}</div><ul class="pbl">${seg.map(([c,t,v])=>`<li class="${c}"><i></i>${t}<b>${pctTxt(v/m.P)}</b></li>`).join('')}</ul>`;
     const w=$('[data-warn]');w.hidden=!m.warn.length;w.innerHTML=m.warn.map(t=>`<p>${t}</p>`).join('');
     // detail table
     const det=$('[data-detail]');det.hidden=m.noKey;
@@ -1108,10 +1109,10 @@ function Calc(root,id){
     $('[data-reset]').classList.toggle('hot',any);
     $('[data-livetxt]').textContent=any?'Con cambios respecto al plan estándar':'Fechas, montos y precio';
     root.querySelector('.live').classList.toggle('changed',any);
+    pickers.forEach(([el],pi)=>{const r=el.querySelector(`#u${pi}-${id}-${s.u}`);if(r)r.checked=true});
     if(cfg.onUnit)cfg.onUnit(m.u);
   }
 
-  unitsEl.addEventListener('change',e=>{s.u=e.target.value;s.price=null;s.key=null;s.locks={};render()});
   const on=(k,fn,ev='input')=>F(k).addEventListener(ev,e=>{fn(e.target.value);render()});
   on('key',v=>{s.key=v==='auto'?null:Number(v);s.locks={}},'change');
   on('resDate',v=>{s.resDate=parseISO(v)?v:todayISO()},'change');
@@ -1220,14 +1221,24 @@ document.getElementById('wa').href='https://wa.me/18295126019?text='+encodeURICo
   const sync=()=>{if(map.getZoom()>=15){map.removeLayer(pair);apart.addTo(map)}else{map.removeLayer(apart);pair.addTo(map)}};
   map.on('zoomend',sync);
   map.fitBounds(pts,{padding:[50,50]});
+  const DT=[18.6361299,-68.3975234],AP=[18.5623134,-68.3676862];
+  const LOC={
+    eden:{b:['Playa de Bávaro · 5 min caminando',[18.6923188,-68.4234464],'right'],dt:['Downtown · 7 min','left'],ap:'Aeropuerto · 25 min',pd:'left'},
+    sun:{b:['Pearl Beach Club · 3 min',[18.6434571,-68.3475734],'right'],dt:['Downtown · 10 min','left'],ap:'Aeropuerto · 10 min',pd:'right'},
+    naviva:{b:['Playa Cabeza de Toro · 10 min',[18.6503533,-68.3601714],'right'],dt:['Downtown','left'],ap:'Aeropuerto · 14 min',pd:'right'},
+    oasis:{b:['Playa Cabeza de Toro · 10 min',[18.6503533,-68.3601714],'right'],dt:['Downtown · 1 min','left'],ap:'Aeropuerto · 12 min',pd:'right'}
+  };
   document.querySelectorAll('[data-omap]').forEach(box=>{
-    const p=P.find(x=>x.k===box.dataset.omap);if(!p)return;
+    const p=P.find(x=>x.k===box.dataset.omap),o=LOC[box.dataset.omap];if(!p||!o)return;
     const mm=L.map(box,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(mm);
-    mm.setView(p.ll,p.z||15);
-    const mk=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin ${p.x||''}"><span>${p.t}</span></div>`,iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-30]})}).addTo(mm);
-    mk.bindTooltip(p.n,{permanent:true,direction:'right',offset:[14,-18],className:'tip'});
-    mk.bindPopup(`<b>${p.n}</b><br>${p.d}<br><a href="${p.u}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
+    const small=box.clientWidth<520;
+    const mk=(ll,cls,txt,size,tip,dir)=>{if(small&&cls)tip=tip.split(' · ')[0];const m=L.marker(ll,{icon:L.divIcon({className:'',html:`<div class="pin ${cls}"><span>${txt}</span></div>`,iconSize:[size,size],iconAnchor:[size/2,size],popupAnchor:[0,-size+4]})}).addTo(mm);m.bindTooltip(tip,{permanent:true,direction:dir,offset:dir==='left'?[-size/2+2,-size/2]:[size/2-2,-size/2],className:'tip'+(cls?'':' main')});return m};
+    mk(p.ll,'',p.t,34,p.n,o.pd).bindPopup(`<b>${p.n}</b><br>${p.d}<br><a href="${p.u}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
+    mk(o.b[1],'beach','P',26,o.b[0],o.b[2]);
+    mk(DT,'ref','D',26,o.dt[0],o.dt[1]);
+    mk(AP,'ref','PUJ',26,o.ap,'right');
+    mm.fitBounds([p.ll,o.b[1],DT,AP],{padding:[48,48]});
   });
   sync();
 })();
