@@ -565,7 +565,6 @@ footer p{margin:0 0 7px;max-width:110ch}
             <li><b>7<small>min</small></b><span>Las playas, con transporte del proyecto</span></li>
             <li><b>10<small>min</small></b><span>Aeropuerto Internacional de Punta Cana</span></li>
           </ul>
-          <a class="mapbtn" href="https://maps.app.goo.gl/mi3Bm3XpMmNZ6UBN9" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Abrir en Google Maps</a>
         </div>
       </div>
     </div>
@@ -642,7 +641,6 @@ footer p{margin:0 0 7px;max-width:110ch}
             <li><b>8<small>km</small></b><span>Aeropuerto Internacional de Punta Cana</span></li>
           </ul>
           <div class="near"><span>DoubleTree by Hilton · 1 km</span><span>BlueMall · 8.3 km</span><span>Distancias en línea recta</span></div>
-          <a class="mapbtn" href="https://maps.app.goo.gl/5xQVUewkadALsSmB7" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Abrir en Google Maps</a>
         </div>
       </div>
     </div>
@@ -716,7 +714,6 @@ footer p{margin:0 0 7px;max-width:110ch}
             <li><b>10<small>min</small></b><span>Hospital IMG</span></li>
             <li><b>25<small>min</small></b><span>Aeropuerto Internacional de Punta Cana</span></li>
           </ul>
-          <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Eden%20Suites%20El%20Cortecito&amp;query_place_id=ChIJae5bEQDtqI4ROl_bCbQmipg" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Abrir en Google Maps</a>
         </div>
       </div>
     </div>
@@ -785,7 +782,6 @@ footer p{margin:0 0 7px;max-width:110ch}
             <li><b>10<small>min</small></b><span>Downtown Mall y Blue Mall</span></li>
             <li><b>10<small>min</small></b><span>Aeropuerto Internacional de Punta Cana</span></li>
           </ul>
-          <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Sun%20Garden%20Punta%20Cana&amp;query_place_id=ChIJ6UIKagCTqI4RWoXv9rhh7to" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Abrir en Google Maps</a>
         </div>
       </div>
     </div>
@@ -816,7 +812,7 @@ footer p{margin:0 0 7px;max-width:110ch}
 <section class="slide band alt" id="mapa">
   <div class="wrap">
     <h3 class="rule">Dónde está cada opción</h3>
-    <p class="lead">Toque un punto para abrir su ubicación exacta en Google Maps.</p>
+    <p class="lead">Las cuatro opciones y el aeropuerto, para que vea cómo se ubican entre sí.</p>
     <div id="map" role="region" aria-label="Mapa con la ubicación de las cuatro opciones"></div>
   </div>
 </section>
@@ -875,7 +871,7 @@ document.getElementById('wa').href='https://wa.me/18295126019?text='+encodeURICo
 <script>
 (function(){
   const el=document.getElementById('map');
-  if(!window.L){document.querySelectorAll('[data-omap]').forEach(d=>d.remove());el.innerHTML='<p style="padding:20px">El mapa no cargó. Use los botones de Google Maps de cada opción.</p>';return}
+  if(!window.L){document.querySelectorAll('[data-omap]').forEach(d=>d.remove());el.innerHTML='<p style="padding:20px">El mapa no cargó. Vuelva a abrir la página en unos minutos.</p>';return}
   const gm=(q,id)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+'&query_place_id='+id;
   const P=[
     {t:'1',k:'garden',n:'Garden City',ll:[18.6464375,-68.4198125],u:'https://maps.app.goo.gl/mi3Bm3XpMmNZ6UBN9',d:'Etapa 3 · abril 2029 · desde USD 132,000',dir:'left'},
@@ -892,13 +888,13 @@ document.getElementById('wa').href='https://wa.me/18295126019?text='+encodeURICo
   P.forEach(p=>{
     const m=L.marker(p.ll,{icon:pin(p,'big',46),zIndexOffset:1000}).addTo(map);
     m.bindTooltip(p.n,{permanent:true,direction:p.dir,offset:off(p.dir),className:'tip main'});
-    m.bindPopup(`<b>${p.n}</b><br>${p.d}<br><a href="${p.u}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
+    m.bindPopup(`<b>${p.n}</b><br>${p.d}`);
     pts.push(p.ll);
   });
   R.forEach(p=>{
     const m=L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="dot"><svg class="ic"><use href="#i-plane"/></svg></div>`,iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-12]})}).addTo(map);
     m.bindTooltip(p.n,{permanent:true,direction:'right',offset:[12,0],className:'tip ref'});
-    m.bindPopup(`<b>${p.n}</b><br><a href="${p.u}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
+    m.bindPopup(`<b>${p.n}</b>`);
     pts.push(p.ll);
   });
   map.fitBounds(pts,{padding:[50,50]});
@@ -918,7 +914,7 @@ document.getElementById('wa').href='https://wa.me/18295126019?text='+encodeURICo
     mkR(o.b[1],'beach','i-wave',o.b[0],o.b[2]);
     mkR(DT,'','i-level',o.dt[0],o.dt[1]);
     mkR(AP,'','i-plane',o.ap,'right');
-    mkP(p.ll,p.t,p.n,o.pd).bindPopup(`<b>${p.n}</b><br>${p.d}<br><a href="${p.u}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
+    mkP(p.ll,p.t,p.n,o.pd).bindPopup(`<b>${p.n}</b><br>${p.d}`);
     mm.fitBounds([p.ll,o.b[1],DT,AP],{padding:[48,48]});
   });
 })();
